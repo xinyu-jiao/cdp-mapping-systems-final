@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_c25ec7bd0146238374f90d7a057256fc {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+    <div style="position: fixed; 
+                bottom: 50px; left: 50px; width: 200px; height: 120px; 
+                background-color: white; border:2px solid grey; z-index:9999; 
+                font-size:14px; padding: 10px">
+    <h4>Legend</h4>
+    <i class="fa fa-map-marker" style="color:red"></i> Home<br/>
+    <i class="fa fa-map-marker" style="color:green"></i> Supermarket<br/>
+    <i class="fa fa-map-marker" style="color:blue"></i> Grocery<br/>
+    <i class="fa fa-map-marker" style="color:purple"></i> Organic<br/>
+    <i class="fa fa-map-marker" style="color:orange"></i> Convenience<br/>
+    Lines: Shortest paths to nearest stores
+    </div>
+    
+    
+            <div class="folium-map" id="map_c25ec7bd0146238374f90d7a057256fc" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_c25ec7bd0146238374f90d7a057256fc = L.map(
+                "map_c25ec7bd0146238374f90d7a057256fc",
+                {
+                    center: [43.07178, -89.393726],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 14,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_66e244e77d1e90d3e90b377480b88584 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_66e244e77d1e90d3e90b377480b88584.addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var marker_6ecbd53cab92e05b42ae1b7694c89df9 = L.marker(
+                [43.07178, -89.393726],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_005c3d45e883f43d23dba515ef00304f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_353619b85300c68712a2f7af090d015a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7c992f4f4960f6806da9dc3548c86544 = $(`<div id="html_7c992f4f4960f6806da9dc3548c86544" style="width: 100.0%; height: 100.0%;">Madison Home</div>`)[0];
+                popup_353619b85300c68712a2f7af090d015a.setContent(html_7c992f4f4960f6806da9dc3548c86544);
+            
+        
+
+        marker_6ecbd53cab92e05b42ae1b7694c89df9.bindPopup(popup_353619b85300c68712a2f7af090d015a)
+        ;
+
+        
+    
+    
+            marker_6ecbd53cab92e05b42ae1b7694c89df9.bindTooltip(
+                `<div>
+                     Madison Home Location
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6ecbd53cab92e05b42ae1b7694c89df9.setIcon(icon_005c3d45e883f43d23dba515ef00304f);
+            
+    
+            var marker_379ea19bd893bc9c2aee1d58ad3a0642 = L.marker(
+                [43.0730022, -89.3976601],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_a4a43ccb7fbad0acf47c3992dcf15ac1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_80bb1ab0851361833bcf45d800bfd598 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_6fe14f08288ca62e77905146c6c8ca86 = $(`<div id="html_6fe14f08288ca62e77905146c6c8ca86" style="width: 100.0%; height: 100.0%;">         <b>Fresh Madison Market</b><br/>         Type: supermarket<br/>         Hours: Mo-Su 07:00-22:00<br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_80bb1ab0851361833bcf45d800bfd598.setContent(html_6fe14f08288ca62e77905146c6c8ca86);
+            
+        
+
+        marker_379ea19bd893bc9c2aee1d58ad3a0642.bindPopup(popup_80bb1ab0851361833bcf45d800bfd598)
+        ;
+
+        
+    
+    
+            marker_379ea19bd893bc9c2aee1d58ad3a0642.bindTooltip(
+                `<div>
+                     Fresh Madison Market
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_379ea19bd893bc9c2aee1d58ad3a0642.setIcon(icon_a4a43ccb7fbad0acf47c3992dcf15ac1);
+            
+    
+            var marker_fbd6ec1f4cb8d8b702b89317d58ea53c = L.marker(
+                [43.0749084, -89.3903663],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_fbc50af760d5206a55469cab1a541566 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7ab09a26075837af10d864fa6893dbcb = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_91c4ddb78e61512e3c6c20f02c9b3160 = $(`<div id="html_91c4ddb78e61512e3c6c20f02c9b3160" style="width: 100.0%; height: 100.0%;">         <b>Triangle Market</b><br/>         Type: convenience<br/>         Hours: <br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_7ab09a26075837af10d864fa6893dbcb.setContent(html_91c4ddb78e61512e3c6c20f02c9b3160);
+            
+        
+
+        marker_fbd6ec1f4cb8d8b702b89317d58ea53c.bindPopup(popup_7ab09a26075837af10d864fa6893dbcb)
+        ;
+
+        
+    
+    
+            marker_fbd6ec1f4cb8d8b702b89317d58ea53c.bindTooltip(
+                `<div>
+                     Triangle Market
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fbd6ec1f4cb8d8b702b89317d58ea53c.setIcon(icon_fbc50af760d5206a55469cab1a541566);
+            
+    
+            var marker_2e72c7ebfdc3771178c88b12d59240ec = L.marker(
+                [43.0765361, -89.3939129],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_ae4b46ffd4478970c04160d07b3403fa = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d17e94e33868deb8cb4e2eacfcb1fec3 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_a0ba7aa4a76d6920ade5b7c85bc037c6 = $(`<div id="html_a0ba7aa4a76d6920ade5b7c85bc037c6" style="width: 100.0%; height: 100.0%;">         <b>MacTaggart's Market</b><br/>         Type: convenience<br/>         Hours: Mo-Th 07:00-24:00; Fr 07:00-03:00; Sa 08:00-03:00; Su 08:00-24:00<br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_d17e94e33868deb8cb4e2eacfcb1fec3.setContent(html_a0ba7aa4a76d6920ade5b7c85bc037c6);
+            
+        
+
+        marker_2e72c7ebfdc3771178c88b12d59240ec.bindPopup(popup_d17e94e33868deb8cb4e2eacfcb1fec3)
+        ;
+
+        
+    
+    
+            marker_2e72c7ebfdc3771178c88b12d59240ec.bindTooltip(
+                `<div>
+                     MacTaggart's Market
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2e72c7ebfdc3771178c88b12d59240ec.setIcon(icon_ae4b46ffd4478970c04160d07b3403fa);
+            
+    
+            var marker_212d2c5fbf46cab9387d11b028a20437 = L.marker(
+                [43.0639629, -89.4000549],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_6e19505259f34762752803bef59b7cde = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d97298f006189c347197ab1b7e4501e5 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_2879cd6fdb3661992bafbca2dccc26b4 = $(`<div id="html_2879cd6fdb3661992bafbca2dccc26b4" style="width: 100.0%; height: 100.0%;">         <b>Unknown</b><br/>         Type: other<br/>         Hours: <br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_d97298f006189c347197ab1b7e4501e5.setContent(html_2879cd6fdb3661992bafbca2dccc26b4);
+            
+        
+
+        marker_212d2c5fbf46cab9387d11b028a20437.bindPopup(popup_d97298f006189c347197ab1b7e4501e5)
+        ;
+
+        
+    
+    
+            marker_212d2c5fbf46cab9387d11b028a20437.bindTooltip(
+                `<div>
+                     Unknown
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_212d2c5fbf46cab9387d11b028a20437.setIcon(icon_6e19505259f34762752803bef59b7cde);
+            
+    
+            var marker_f7661b1961fd9449833638a0ee223726 = L.marker(
+                [43.0719478, -89.408298],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_977b02720cbb3deb52d04864f5aed28c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1c224488314fd876752e13c03298ae17 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_913860c0e3faaf5f38eb299c5bef513d = $(`<div id="html_913860c0e3faaf5f38eb299c5bef513d" style="width: 100.0%; height: 100.0%;">         <b>Badger Market</b><br/>         Type: convenience<br/>         Hours: <br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_1c224488314fd876752e13c03298ae17.setContent(html_913860c0e3faaf5f38eb299c5bef513d);
+            
+        
+
+        marker_f7661b1961fd9449833638a0ee223726.bindPopup(popup_1c224488314fd876752e13c03298ae17)
+        ;
+
+        
+    
+    
+            marker_f7661b1961fd9449833638a0ee223726.bindTooltip(
+                `<div>
+                     Badger Market
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f7661b1961fd9449833638a0ee223726.setIcon(icon_977b02720cbb3deb52d04864f5aed28c);
+            
+    
+            var marker_27876f8daa210b4c27fdd8b98f9dcee8 = L.marker(
+                [43.0698482, -89.4091871],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_9919e8e3d8dc1b3518f48b87bf68c4b5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_62dc439f23e4417f5a7b9799226cc693 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_f7bb952c81d3a9ded59d365d69a53e62 = $(`<div id="html_f7bb952c81d3a9ded59d365d69a53e62" style="width: 100.0%; height: 100.0%;">         <b>Kwik Trip</b><br/>         Type: convenience<br/>         Hours: 24/7<br/>         Organic: No<br/>         Brand: Kwik Trip         </div>`)[0];
+                popup_62dc439f23e4417f5a7b9799226cc693.setContent(html_f7bb952c81d3a9ded59d365d69a53e62);
+            
+        
+
+        marker_27876f8daa210b4c27fdd8b98f9dcee8.bindPopup(popup_62dc439f23e4417f5a7b9799226cc693)
+        ;
+
+        
+    
+    
+            marker_27876f8daa210b4c27fdd8b98f9dcee8.bindTooltip(
+                `<div>
+                     Kwik Trip
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_27876f8daa210b4c27fdd8b98f9dcee8.setIcon(icon_9919e8e3d8dc1b3518f48b87bf68c4b5);
+            
+    
+            var marker_56c04ad3f5bd7a194ece92b8cb49e77b = L.marker(
+                [43.0814796, -89.375034],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_c2ae69d83ab2b70d58475900caa393af = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_91a8164b31a4b3d5ade24c589ed9abc8 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_c4024ac5c7fdd114c348257e3be3f93c = $(`<div id="html_c4024ac5c7fdd114c348257e3be3f93c" style="width: 100.0%; height: 100.0%;">         <b>Festival Foods</b><br/>         Type: supermarket<br/>         Hours: Mo-Su 06:00-22:00<br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_91a8164b31a4b3d5ade24c589ed9abc8.setContent(html_c4024ac5c7fdd114c348257e3be3f93c);
+            
+        
+
+        marker_56c04ad3f5bd7a194ece92b8cb49e77b.bindPopup(popup_91a8164b31a4b3d5ade24c589ed9abc8)
+        ;
+
+        
+    
+    
+            marker_56c04ad3f5bd7a194ece92b8cb49e77b.bindTooltip(
+                `<div>
+                     Festival Foods
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_56c04ad3f5bd7a194ece92b8cb49e77b.setIcon(icon_c2ae69d83ab2b70d58475900caa393af);
+            
+    
+            var marker_8ea04f12d5e2f5d07767015c0cc15ac3 = L.marker(
+                [43.0749114, -89.3910361],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_c9fae2e18c2a03d397317bde307c1bdf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e84305befefd38e86cf6c15228152353 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_481f47d09b6a5984cbcbdfde8038d36d = $(`<div id="html_481f47d09b6a5984cbcbdfde8038d36d" style="width: 100.0%; height: 100.0%;">         <b>Royal Mart</b><br/>         Type: grocery<br/>         Hours: <br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_e84305befefd38e86cf6c15228152353.setContent(html_481f47d09b6a5984cbcbdfde8038d36d);
+            
+        
+
+        marker_8ea04f12d5e2f5d07767015c0cc15ac3.bindPopup(popup_e84305befefd38e86cf6c15228152353)
+        ;
+
+        
+    
+    
+            marker_8ea04f12d5e2f5d07767015c0cc15ac3.bindTooltip(
+                `<div>
+                     Royal Mart
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8ea04f12d5e2f5d07767015c0cc15ac3.setIcon(icon_c9fae2e18c2a03d397317bde307c1bdf);
+            
+    
+            var marker_8b3d149b48197ba23ec990f646f57719 = L.marker(
+                [43.0761715, -89.3995025],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_1055fa24b5d702c2eadf742c4db557d5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1c01b5f489866ca39c979f4d50599abf = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_441269568048c3b96de4cca1d8e40bfb = $(`<div id="html_441269568048c3b96de4cca1d8e40bfb" style="width: 100.0%; height: 100.0%;">         <b>Badger Market</b><br/>         Type: convenience<br/>         Hours: <br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_1c01b5f489866ca39c979f4d50599abf.setContent(html_441269568048c3b96de4cca1d8e40bfb);
+            
+        
+
+        marker_8b3d149b48197ba23ec990f646f57719.bindPopup(popup_1c01b5f489866ca39c979f4d50599abf)
+        ;
+
+        
+    
+    
+            marker_8b3d149b48197ba23ec990f646f57719.bindTooltip(
+                `<div>
+                     Badger Market
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8b3d149b48197ba23ec990f646f57719.setIcon(icon_1055fa24b5d702c2eadf742c4db557d5);
+            
+    
+            var marker_3699081545090b378023ec5681f1d2e1 = L.marker(
+                [43.0556422, -89.3975558],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_0ea67681f69a6308e3e2b59cd657525b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4bc5a8833fd4a7a118b298a3183954d5 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_828ee975dd6cceb9e1e730076056a3a2 = $(`<div id="html_828ee975dd6cceb9e1e730076056a3a2" style="width: 100.0%; height: 100.0%;">         <b>Oriental Shop</b><br/>         Type: convenience<br/>         Hours: <br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_4bc5a8833fd4a7a118b298a3183954d5.setContent(html_828ee975dd6cceb9e1e730076056a3a2);
+            
+        
+
+        marker_3699081545090b378023ec5681f1d2e1.bindPopup(popup_4bc5a8833fd4a7a118b298a3183954d5)
+        ;
+
+        
+    
+    
+            marker_3699081545090b378023ec5681f1d2e1.bindTooltip(
+                `<div>
+                     Oriental Shop
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3699081545090b378023ec5681f1d2e1.setIcon(icon_0ea67681f69a6308e3e2b59cd657525b);
+            
+    
+            var marker_6cd19ab36584428a0163611dda84acc6 = L.marker(
+                [43.0695267, -89.3896946],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_730fc936f6b2e191063d8f5da33b0bb3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dbd283af98d2ac7a90bf2e467f1a21cf = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_5182a75331f2db1faa5cf0d19cea2209 = $(`<div id="html_5182a75331f2db1faa5cf0d19cea2209" style="width: 100.0%; height: 100.0%;">         <b>Bassett Food Mart</b><br/>         Type: convenience<br/>         Hours: Mo-Su 10:00-22:00<br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_dbd283af98d2ac7a90bf2e467f1a21cf.setContent(html_5182a75331f2db1faa5cf0d19cea2209);
+            
+        
+
+        marker_6cd19ab36584428a0163611dda84acc6.bindPopup(popup_dbd283af98d2ac7a90bf2e467f1a21cf)
+        ;
+
+        
+    
+    
+            marker_6cd19ab36584428a0163611dda84acc6.bindTooltip(
+                `<div>
+                     Bassett Food Mart
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6cd19ab36584428a0163611dda84acc6.setIcon(icon_730fc936f6b2e191063d8f5da33b0bb3);
+            
+    
+            var marker_ab39eb661a9052e2b31f5dc63ed131e7 = L.marker(
+                [43.0726919, -89.3899044],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_e0559c2d03507ed72ceba76cdd0657d3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8ebbb7d30d033fda30482541b9e302c1 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_51be41730059bc241f0dab76de296256 = $(`<div id="html_51be41730059bc241f0dab76de296256" style="width: 100.0%; height: 100.0%;">         <b>Unknown</b><br/>         Type: other<br/>         Hours: <br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_8ebbb7d30d033fda30482541b9e302c1.setContent(html_51be41730059bc241f0dab76de296256);
+            
+        
+
+        marker_ab39eb661a9052e2b31f5dc63ed131e7.bindPopup(popup_8ebbb7d30d033fda30482541b9e302c1)
+        ;
+
+        
+    
+    
+            marker_ab39eb661a9052e2b31f5dc63ed131e7.bindTooltip(
+                `<div>
+                     Unknown
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ab39eb661a9052e2b31f5dc63ed131e7.setIcon(icon_e0559c2d03507ed72ceba76cdd0657d3);
+            
+    
+            var marker_e960735e9d6526ccf5648270e5d308e8 = L.marker(
+                [43.074504, -89.395937],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_901ece1492e55d147b2639f5686be6ee = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_311311ab7ae691f1156c341df44fd7f3 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_2c380641a08fccf0165aa7ba29bc5980 = $(`<div id="html_2c380641a08fccf0165aa7ba29bc5980" style="width: 100.0%; height: 100.0%;">         <b>Frances Street Market</b><br/>         Type: convenience<br/>         Hours: <br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_311311ab7ae691f1156c341df44fd7f3.setContent(html_2c380641a08fccf0165aa7ba29bc5980);
+            
+        
+
+        marker_e960735e9d6526ccf5648270e5d308e8.bindPopup(popup_311311ab7ae691f1156c341df44fd7f3)
+        ;
+
+        
+    
+    
+            marker_e960735e9d6526ccf5648270e5d308e8.bindTooltip(
+                `<div>
+                     Frances Street Market
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e960735e9d6526ccf5648270e5d308e8.setIcon(icon_901ece1492e55d147b2639f5686be6ee);
+            
+    
+            var marker_4c8949b81372dbabc76289812f90d22f = L.marker(
+                [43.0749196, -89.3913162],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_29b25e32b2335779a1b4cce54e91619c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_618214004f807168786e7cfe43a9e0be = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_01d29f848297695484bcc7eec9f0ba94 = $(`<div id="html_01d29f848297695484bcc7eec9f0ba94" style="width: 100.0%; height: 100.0%;">         <b>J&P Fresh Market</b><br/>         Type: supermarket<br/>         Hours: Mo-Su 11:00-19:30<br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_618214004f807168786e7cfe43a9e0be.setContent(html_01d29f848297695484bcc7eec9f0ba94);
+            
+        
+
+        marker_4c8949b81372dbabc76289812f90d22f.bindPopup(popup_618214004f807168786e7cfe43a9e0be)
+        ;
+
+        
+    
+    
+            marker_4c8949b81372dbabc76289812f90d22f.bindTooltip(
+                `<div>
+                     J&P Fresh Market
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4c8949b81372dbabc76289812f90d22f.setIcon(icon_29b25e32b2335779a1b4cce54e91619c);
+            
+    
+            var marker_a8d963112b7e363dbce755c8371f6726 = L.marker(
+                [43.074784, -89.3972309],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_1166fac43eecd411d8d299ce8ea43e2c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7975d49bd47da47167ab2e5bf5ce5274 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_d65a0625f2906cdef420e045357fe3a9 = $(`<div id="html_d65a0625f2906cdef420e045357fe3a9" style="width: 100.0%; height: 100.0%;">         <b>Pinkus Market</b><br/>         Type: convenience<br/>         Hours: Mo-Su 07:00-02:00<br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_7975d49bd47da47167ab2e5bf5ce5274.setContent(html_d65a0625f2906cdef420e045357fe3a9);
+            
+        
+
+        marker_a8d963112b7e363dbce755c8371f6726.bindPopup(popup_7975d49bd47da47167ab2e5bf5ce5274)
+        ;
+
+        
+    
+    
+            marker_a8d963112b7e363dbce755c8371f6726.bindTooltip(
+                `<div>
+                     Pinkus Market
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a8d963112b7e363dbce755c8371f6726.setIcon(icon_1166fac43eecd411d8d299ce8ea43e2c);
+            
+    
+            var marker_0377ad83d17c3aacab34704b0b2d911a = L.marker(
+                [43.0639647, -89.4004684],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_c7739dbab8acf71c4e908a5b9879e00c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d8c31764883d1577deae028132048459 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_25d0391e2a791650c97c72960ed8e82f = $(`<div id="html_25d0391e2a791650c97c72960ed8e82f" style="width: 100.0%; height: 100.0%;">         <b>Midway Foods Asian</b><br/>         Type: supermarket<br/>         Hours: Mo-Su 09:00-20:00<br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_d8c31764883d1577deae028132048459.setContent(html_25d0391e2a791650c97c72960ed8e82f);
+            
+        
+
+        marker_0377ad83d17c3aacab34704b0b2d911a.bindPopup(popup_d8c31764883d1577deae028132048459)
+        ;
+
+        
+    
+    
+            marker_0377ad83d17c3aacab34704b0b2d911a.bindTooltip(
+                `<div>
+                     Midway Foods Asian
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0377ad83d17c3aacab34704b0b2d911a.setIcon(icon_c7739dbab8acf71c4e908a5b9879e00c);
+            
+    
+            var marker_6abc07ae4894f6493be8f4c1889b030e = L.marker(
+                [43.0634607, -89.4013533],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_a29ac8c3bf0e4ad3a63cc530d83c7df3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4bdfb33b72a822eb884b03e3fdbe080d = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_5895915c60655292fdf98afa994dea43 = $(`<div id="html_5895915c60655292fdf98afa994dea43" style="width: 100.0%; height: 100.0%;">         <b>BP Shop</b><br/>         Type: convenience<br/>         Hours: Mo-Fr 10:00-21:00; Sa,Su 11:00-21:00<br/>         Organic: No<br/>         Brand: BP Shop         </div>`)[0];
+                popup_4bdfb33b72a822eb884b03e3fdbe080d.setContent(html_5895915c60655292fdf98afa994dea43);
+            
+        
+
+        marker_6abc07ae4894f6493be8f4c1889b030e.bindPopup(popup_4bdfb33b72a822eb884b03e3fdbe080d)
+        ;
+
+        
+    
+    
+            marker_6abc07ae4894f6493be8f4c1889b030e.bindTooltip(
+                `<div>
+                     BP Shop
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6abc07ae4894f6493be8f4c1889b030e.setIcon(icon_a29ac8c3bf0e4ad3a63cc530d83c7df3);
+            
+    
+            var marker_aaeb33c13d1573dec81ee03be888f70b = L.marker(
+                [43.0729139, -89.3905987],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_65f83b852a47fc916105e1f936b1bad0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_38969e01b6ef6035518e7455aff81451 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_f56acfd861d9e37c070a4aaa6e51db94 = $(`<div id="html_f56acfd861d9e37c070a4aaa6e51db94" style="width: 100.0%; height: 100.0%;">         <b>Capitol Centre Market</b><br/>         Type: supermarket<br/>         Hours: Mo-Su 07:00-24:00<br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_38969e01b6ef6035518e7455aff81451.setContent(html_f56acfd861d9e37c070a4aaa6e51db94);
+            
+        
+
+        marker_aaeb33c13d1573dec81ee03be888f70b.bindPopup(popup_38969e01b6ef6035518e7455aff81451)
+        ;
+
+        
+    
+    
+            marker_aaeb33c13d1573dec81ee03be888f70b.bindTooltip(
+                `<div>
+                     Capitol Centre Market
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_aaeb33c13d1573dec81ee03be888f70b.setIcon(icon_65f83b852a47fc916105e1f936b1bad0);
+            
+    
+            var marker_2aa59fb1ffc0645c66c1b92739c5d923 = L.marker(
+                [43.0803224, -89.3754338],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_a282326a62416cbff354515f462df6d3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_85652142d3dc7729fd514f8160f4a2d9 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_a798c7b28cfab1d7cefb48a7713bf6ce = $(`<div id="html_a798c7b28cfab1d7cefb48a7713bf6ce" style="width: 100.0%; height: 100.0%;">         <b>BP Shop</b><br/>         Type: convenience<br/>         Hours: <br/>         Organic: No<br/>         Brand: BP Shop         </div>`)[0];
+                popup_85652142d3dc7729fd514f8160f4a2d9.setContent(html_a798c7b28cfab1d7cefb48a7713bf6ce);
+            
+        
+
+        marker_2aa59fb1ffc0645c66c1b92739c5d923.bindPopup(popup_85652142d3dc7729fd514f8160f4a2d9)
+        ;
+
+        
+    
+    
+            marker_2aa59fb1ffc0645c66c1b92739c5d923.bindTooltip(
+                `<div>
+                     BP Shop
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2aa59fb1ffc0645c66c1b92739c5d923.setIcon(icon_a282326a62416cbff354515f462df6d3);
+            
+    
+            var marker_af25abd7ea6d3c4102cab1304a869b52 = L.marker(
+                [43.0791651, -89.3838994],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_7c8be8b8e20d1c3c47b96c3c572c89db = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e9597925f2cfd9e768549ac901110ae9 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_80fc49ef7459d45ef6755d27843bbb4b = $(`<div id="html_80fc49ef7459d45ef6755d27843bbb4b" style="width: 100.0%; height: 100.0%;">         <b>Pinkus McBride Market & Deli</b><br/>         Type: convenience<br/>         Hours: Su-Th 07:00-23:00; Fr-Sa 07:00-24:00<br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_e9597925f2cfd9e768549ac901110ae9.setContent(html_80fc49ef7459d45ef6755d27843bbb4b);
+            
+        
+
+        marker_af25abd7ea6d3c4102cab1304a869b52.bindPopup(popup_e9597925f2cfd9e768549ac901110ae9)
+        ;
+
+        
+    
+    
+            marker_af25abd7ea6d3c4102cab1304a869b52.bindTooltip(
+                `<div>
+                     Pinkus McBride Market & Deli
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_af25abd7ea6d3c4102cab1304a869b52.setIcon(icon_7c8be8b8e20d1c3c47b96c3c572c89db);
+            
+    
+            var marker_a2e634aa744002266e786c8a83ba4062 = L.marker(
+                [43.0673211, -89.4093445],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_d3521a869df3865cc201082f47500921 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7907d64bbea5ff1a679377015b2d36d3 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_29a3a926515d19d953cdec0f29cdfc91 = $(`<div id="html_29a3a926515d19d953cdec0f29cdfc91" style="width: 100.0%; height: 100.0%;">         <b>Regent Street Mart</b><br/>         Type: convenience<br/>         Hours: <br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_7907d64bbea5ff1a679377015b2d36d3.setContent(html_29a3a926515d19d953cdec0f29cdfc91);
+            
+        
+
+        marker_a2e634aa744002266e786c8a83ba4062.bindPopup(popup_7907d64bbea5ff1a679377015b2d36d3)
+        ;
+
+        
+    
+    
+            marker_a2e634aa744002266e786c8a83ba4062.bindTooltip(
+                `<div>
+                     Regent Street Mart
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a2e634aa744002266e786c8a83ba4062.setIcon(icon_d3521a869df3865cc201082f47500921);
+            
+    
+            var marker_53141775484f79f1d2eea030bafa02ac = L.marker(
+                [43.0746326, -89.3939411],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_1656bd073eecab0a32133c07556861cd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_514126488a7f9e57e7899b3b227aae92 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_c93bb6527e065573419a050b4e05c413 = $(`<div id="html_c93bb6527e065573419a050b4e05c413" style="width: 100.0%; height: 100.0%;">         <b>Stop & Shop Grocery</b><br/>         Type: convenience<br/>         Hours: <br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_514126488a7f9e57e7899b3b227aae92.setContent(html_c93bb6527e065573419a050b4e05c413);
+            
+        
+
+        marker_53141775484f79f1d2eea030bafa02ac.bindPopup(popup_514126488a7f9e57e7899b3b227aae92)
+        ;
+
+        
+    
+    
+            marker_53141775484f79f1d2eea030bafa02ac.bindTooltip(
+                `<div>
+                     Stop & Shop Grocery
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_53141775484f79f1d2eea030bafa02ac.setIcon(icon_1656bd073eecab0a32133c07556861cd);
+            
+    
+            var marker_97a3689f0ce7931e6482e4fb1d9b0a69 = L.marker(
+                [43.0572665, -89.3998329],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_7add571b1b7066e582f09c72fb67edd8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fdefc018c1fb65abcdabb5b1fca25efe = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_dddd42ca68512da07d54a21c06a79a33 = $(`<div id="html_dddd42ca68512da07d54a21c06a79a33" style="width: 100.0%; height: 100.0%;">         <b>Shell Select</b><br/>         Type: convenience<br/>         Hours: <br/>         Organic: No<br/>         Brand: Shell Select         </div>`)[0];
+                popup_fdefc018c1fb65abcdabb5b1fca25efe.setContent(html_dddd42ca68512da07d54a21c06a79a33);
+            
+        
+
+        marker_97a3689f0ce7931e6482e4fb1d9b0a69.bindPopup(popup_fdefc018c1fb65abcdabb5b1fca25efe)
+        ;
+
+        
+    
+    
+            marker_97a3689f0ce7931e6482e4fb1d9b0a69.bindTooltip(
+                `<div>
+                     Shell Select
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_97a3689f0ce7931e6482e4fb1d9b0a69.setIcon(icon_7add571b1b7066e582f09c72fb67edd8);
+            
+    
+            var marker_911c60e16f1779776ad6f96c742c85f3 = L.marker(
+                [43.078087, -89.3821186],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_5a76d5770456cc09d9c9fc6df64447bb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0dbec5794cb9aff75c5a799d4a8e6a8c = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_0fdcdcce608cc87389ce8e799e8b87bd = $(`<div id="html_0fdcdcce608cc87389ce8e799e8b87bd" style="width: 100.0%; height: 100.0%;">         <b>Stop N Shop</b><br/>         Type: convenience<br/>         Hours: 10:00-22:00<br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_0dbec5794cb9aff75c5a799d4a8e6a8c.setContent(html_0fdcdcce608cc87389ce8e799e8b87bd);
+            
+        
+
+        marker_911c60e16f1779776ad6f96c742c85f3.bindPopup(popup_0dbec5794cb9aff75c5a799d4a8e6a8c)
+        ;
+
+        
+    
+    
+            marker_911c60e16f1779776ad6f96c742c85f3.bindTooltip(
+                `<div>
+                     Stop N Shop
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_911c60e16f1779776ad6f96c742c85f3.setIcon(icon_5a76d5770456cc09d9c9fc6df64447bb);
+            
+    
+            var marker_eac4c8c152ce7056b3eb9bf142e64ab6 = L.marker(
+                [43.0544681, -89.3964099],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_6b7932067a9c70d0d210e9f4bdd08b4b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_49cc7f2edb50a5af354ab2739070f4d3 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_bc4eb28ebc98ea3872d1c8dfa18ee9a1 = $(`<div id="html_bc4eb28ebc98ea3872d1c8dfa18ee9a1" style="width: 100.0%; height: 100.0%;">         <b>Unknown</b><br/>         Type: convenience<br/>         Hours: <br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_49cc7f2edb50a5af354ab2739070f4d3.setContent(html_bc4eb28ebc98ea3872d1c8dfa18ee9a1);
+            
+        
+
+        marker_eac4c8c152ce7056b3eb9bf142e64ab6.bindPopup(popup_49cc7f2edb50a5af354ab2739070f4d3)
+        ;
+
+        
+    
+    
+            marker_eac4c8c152ce7056b3eb9bf142e64ab6.bindTooltip(
+                `<div>
+                     Unknown
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_eac4c8c152ce7056b3eb9bf142e64ab6.setIcon(icon_6b7932067a9c70d0d210e9f4bdd08b4b);
+            
+    
+            var marker_88bfd4397b82483f44b0a6d45874d6a8 = L.marker(
+                [43.0847559, -89.3762561],
+                {
+}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+            var icon_686c9d12ba801119235ae704de4b6199 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_eef3776ce30613ce0ae0c4dcb4c44920 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_978976b8684915397254d60c44fca4a0 = $(`<div id="html_978976b8684915397254d60c44fca4a0" style="width: 100.0%; height: 100.0%;">         <b>Madison Food Mart</b><br/>         Type: convenience<br/>         Hours: Mo-Su 08:00-22:00<br/>         Organic: No<br/>         Brand:          </div>`)[0];
+                popup_eef3776ce30613ce0ae0c4dcb4c44920.setContent(html_978976b8684915397254d60c44fca4a0);
+            
+        
+
+        marker_88bfd4397b82483f44b0a6d45874d6a8.bindPopup(popup_eef3776ce30613ce0ae0c4dcb4c44920)
+        ;
+
+        
+    
+    
+            marker_88bfd4397b82483f44b0a6d45874d6a8.bindTooltip(
+                `<div>
+                     Madison Food Mart
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_88bfd4397b82483f44b0a6d45874d6a8.setIcon(icon_686c9d12ba801119235ae704de4b6199);
+            
+    
+            var poly_line_38c5abdc7c7bb57365163c1bab6e798f = L.polyline(
+                [[43.0718481, -89.3938334], [43.0719125, -89.3938756], [43.0721388, -89.3935318], [43.0722408, -89.393392], [43.0722521, -89.3933739], [43.0733943, -89.3917345], [43.0735038, -89.3915511], [43.0729832, -89.3908519], [43.0728694, -89.3907007], [43.0729149, -89.390635]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+        var popup_b6a887881e80bb9d53a8b9dd2c2fe8b9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cd429f1e3f5b85b8027dcf0399d80ac8 = $(`<div id="html_cd429f1e3f5b85b8027dcf0399d80ac8" style="width: 100.0%; height: 100.0%;">Path to Capitol Centre Market (284m)</div>`)[0];
+                popup_b6a887881e80bb9d53a8b9dd2c2fe8b9.setContent(html_cd429f1e3f5b85b8027dcf0399d80ac8);
+            
+        
+
+        poly_line_38c5abdc7c7bb57365163c1bab6e798f.bindPopup(popup_b6a887881e80bb9d53a8b9dd2c2fe8b9)
+        ;
+
+        
+    
+    
+            var poly_line_6d80e26eaed3e193c885a1e6c09350fd = L.polyline(
+                [[43.0718481, -89.3938334], [43.0719125, -89.3938756], [43.0721388, -89.3935318], [43.0722829, -89.3937257], [43.0722902, -89.3937349], [43.0725561, -89.3940618], [43.0730325, -89.3942387], [43.073291, -89.3942044], [43.0733191, -89.3954699], [43.0733768, -89.3953898], [43.0737695, -89.3948325], [43.0742907, -89.3940951], [43.0744561, -89.3938424], [43.0745453, -89.3937181], [43.0745944, -89.3937815]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+        var popup_da0f22885592be014a5fc1e2d8272cf9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a05e1ea07d08ff9779d3208b23823f02 = $(`<div id="html_a05e1ea07d08ff9779d3208b23823f02" style="width: 100.0%; height: 100.0%;">Path to Stop & Shop Grocery (317m)</div>`)[0];
+                popup_da0f22885592be014a5fc1e2d8272cf9.setContent(html_a05e1ea07d08ff9779d3208b23823f02);
+            
+        
+
+        poly_line_6d80e26eaed3e193c885a1e6c09350fd.bindPopup(popup_da0f22885592be014a5fc1e2d8272cf9)
+        ;
+
+        
+    
+    
+            var poly_line_018fc24cfe9c1cc37e2c7b5ef7a714c2 = L.polyline(
+                [[43.0718481, -89.3938334], [43.0719125, -89.3938756], [43.0721388, -89.3935318], [43.0722408, -89.393392], [43.0722521, -89.3933739], [43.0733943, -89.3917345], [43.0735038, -89.3915511], [43.0729832, -89.3908519], [43.0728694, -89.3907007], [43.0727293, -89.390523], [43.0725093, -89.3902439], [43.0725084, -89.3901314], [43.0726762, -89.3898847], [43.0726919, -89.3899044]],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "purple", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+        var popup_bb8ef9b7650c6ab6bd3914250bec5f7e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dde0ed6404289427e0f3c00a7d43a763 = $(`<div id="html_dde0ed6404289427e0f3c00a7d43a763" style="width: 100.0%; height: 100.0%;">Path to Unknown (327m)</div>`)[0];
+                popup_bb8ef9b7650c6ab6bd3914250bec5f7e.setContent(html_dde0ed6404289427e0f3c00a7d43a763);
+            
+        
+
+        poly_line_018fc24cfe9c1cc37e2c7b5ef7a714c2.bindPopup(popup_bb8ef9b7650c6ab6bd3914250bec5f7e)
+        ;
+
+        
+    
+    
+            var poly_line_debd55d579a7b5f1e3eedd3097141a7f = L.polyline(
+                [[43.0718481, -89.3938334], [43.0719125, -89.3938756], [43.0719105, -89.3942496], [43.071907, -89.3945682], [43.0719143, -89.3948056], [43.0720802, -89.3948027], [43.0720979, -89.3957638], [43.0721244, -89.396017], [43.0721106, -89.3965459], [43.0721312, -89.3973272], [43.0723838, -89.397338], [43.0725502, -89.397332], [43.0725578, -89.3976216], [43.0730835, -89.3976121]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+        var popup_c1caedc14d27e755fc884846dff9754d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_da54a9421c26b783f9fcee6025b17170 = $(`<div id="html_da54a9421c26b783f9fcee6025b17170" style="width: 100.0%; height: 100.0%;">Path to Fresh Madison Market (348m)</div>`)[0];
+                popup_c1caedc14d27e755fc884846dff9754d.setContent(html_da54a9421c26b783f9fcee6025b17170);
+            
+        
+
+        poly_line_debd55d579a7b5f1e3eedd3097141a7f.bindPopup(popup_c1caedc14d27e755fc884846dff9754d)
+        ;
+
+        
+    
+    
+            var poly_line_d4a912d1840718861eeff3507f05edd5 = L.polyline(
+                [[43.0718481, -89.3938334], [43.0719125, -89.3938756], [43.0719105, -89.3942496], [43.071907, -89.3945682], [43.0719143, -89.3948056], [43.0720802, -89.3948027], [43.0720979, -89.3957638], [43.0721244, -89.396017], [43.0724039, -89.3959781], [43.0725229, -89.395974], [43.0725937, -89.3959716], [43.0726359, -89.3959701], [43.072799, -89.3959645], [43.0730758, -89.3959566], [43.0733156, -89.3959289], [43.0737229, -89.3959222], [43.0738093, -89.3959213], [43.0740508, -89.395918], [43.0741373, -89.3959163], [43.0744133, -89.3959122]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+    
+        var popup_4d21aeeb308fa7087bd62b95ddca70ca = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_92662bca7b0e8bcc082140a83f3c4228 = $(`<div id="html_92662bca7b0e8bcc082140a83f3c4228" style="width: 100.0%; height: 100.0%;">Path to Frances Street Market (352m)</div>`)[0];
+                popup_4d21aeeb308fa7087bd62b95ddca70ca.setContent(html_92662bca7b0e8bcc082140a83f3c4228);
+            
+        
+
+        poly_line_d4a912d1840718861eeff3507f05edd5.bindPopup(popup_4d21aeeb308fa7087bd62b95ddca70ca)
+        ;
+
+        
+    
+    
+            var heat_map_52488b06b9ad5be6b8500ed54bbaeb08 = L.heatLayer(
+                [[43.0718481, -89.3938334, 0.5], [43.0719125, -89.3938756, 0.5], [43.0719144, -89.3937099, 0.5], [43.0717459, -89.394024, 0.5], [43.0720628, -89.3939492, 0.5], [43.0719105, -89.3942496, 0.5], [43.0719004, -89.394251, 0.5], [43.0721388, -89.3935318, 0.5], [43.0719929, -89.3942517, 0.5], [43.0722408, -89.393392, 0.5], [43.0722521, -89.3933739, 0.5], [43.071907, -89.3945682, 0.5], [43.0722724, -89.3934367, 0.5], [43.0722829, -89.3937257, 0.5], [43.0722902, -89.3937349, 0.5], [43.0718031, -89.3945725, 0.5], [43.0718033, -89.3945662, 0.5], [43.0720758, -89.3945634, 0.5], [43.0719143, -89.3948056, 0.5], [43.0724018, -89.3935262, 0.5], [43.0718905, -89.3931967, 0.5], [43.0718045, -89.3946959, 0.5], [43.0724089, -89.3935784, 0.5], [43.0719477, -89.3931167, 0.5], [43.0720802, -89.3948027, 0.5], [43.0717756, -89.3933618, 0.5], [43.0725561, -89.3940618, 0.5], [43.0719495, -89.3929709, 0.5], [43.0718927, -89.3930438, 0.5], [43.0725533, -89.393872, 0.5], [43.0716043, -89.3928182, 0.5], [43.0712232, -89.3945978, 0.5], [43.0717124, -89.3926638, 0.5], [43.071484, -89.3926646, 0.5], [43.0712281, -89.3947184, 0.5], [43.0721934, -89.3926159, 0.5], [43.0712648, -89.3948383, 0.5], [43.0728373, -89.3928469, 0.5], [43.0719221, -89.3957713, 0.5], [43.0715916, -89.3925012, 0.5], [43.0712626, -89.3947171, 0.5], [43.0727868, -89.3927795, 0.5], [43.0730325, -89.3942387, 0.5], [43.070936, -89.3946104, 0.5], [43.0725633, -89.3948863, 0.5], [43.0712856, -89.3923948, 0.5], [43.0712855, -89.3929392, 0.5], [43.071924, -89.3959899, 0.5], [43.0720979, -89.3957638, 0.5], [43.0712148, -89.3940711, 0.5], [43.0724725, -89.394888, 0.5], [43.0713407, -89.3930104, 0.5], [43.0713422, -89.3923148, 0.5], [43.0707806, -89.3946172, 0.5], [43.0709413, -89.3948534, 0.5], [43.0712774, -89.3953082, 0.5], [43.0712827, -89.3939533, 0.5], [43.0725657, -89.3951371, 0.5], [43.073291, -89.3942044, 0.5], [43.0711598, -89.3931102, 0.5], [43.0711574, -89.392576, 0.5], [43.0732915, -89.3941738, 0.5], [43.0723474, -89.3948903, 0.5], [43.0711412, -89.3927535, 0.5], [43.0721244, -89.396017, 0.5], [43.0709279, -89.3942352, 0.5], [43.0726571, -89.3951277, 0.5], [43.0712195, -89.3931879, 0.5], [43.0707837, -89.3948529, 0.5], [43.0710039, -89.3939426, 0.5], [43.0733633, -89.3936077, 0.5], [43.0725677, -89.3953344, 0.5], [43.0707753, -89.3943068, 0.5], [43.0719198, -89.3920402, 0.5], [43.0710355, -89.3932793, 0.5], [43.0725684, -89.3954056, 0.5], [43.0721832, -89.3948933, 0.5], [43.0707738, -89.3942305, 0.5], [43.0710119, -89.3929177, 0.5], [43.0715169, -89.3960045, 0.5], [43.0719762, -89.3921108, 0.5], [43.0710993, -89.3933641, 0.5], [43.0709626, -89.3933784, 0.5], [43.0709544, -89.3919618, 0.5], [43.0724039, -89.3959781, 0.5], [43.0725717, -89.3957402, 0.5], [43.071515, -89.3958805, 0.5], [43.0724043, -89.396013, 0.5], [43.0707698, -89.3940329, 0.5], [43.0720445, -89.3918651, 0.5], [43.0710273, -89.3934696, 0.5], [43.0717682, -89.3918503, 0.5], [43.0724025, -89.3958625, 0.5], [43.0725733, -89.3958587, 0.5], [43.0708731, -89.3930637, 0.5], [43.0715203, -89.3962288, 0.5], [43.0721437, -89.3946295, 0.5], [43.0721106, -89.3965459, 0.5], [43.0720991, -89.3919369, 0.5], [43.0725229, -89.395974, 0.5], [43.0710626, -89.3918066, 0.5], [43.0708355, -89.3918014, 0.5], [43.0733943, -89.3917345, 0.5], [43.0721494, -89.3965459, 0.5], [43.0708394, -89.393572, 0.5], [43.0734237, -89.3936455, 0.5], [43.0708245, -89.3931837, 0.5], [43.0725937, -89.3959716, 0.5], [43.0725186, -89.3958588, 0.5], [43.0730715, -89.3953179, 0.5], [43.0726359, -89.3959701, 0.5], [43.0709017, -89.3936535, 0.5], [43.0707516, -89.3922486, 0.5], [43.0725927, -89.3958575, 0.5], [43.0718747, -89.3916421, 0.5], [43.0709458, -89.3916518, 0.5], [43.0735042, -89.3918774, 0.5], [43.0722237, -89.3916133, 0.5], [43.0735038, -89.3915511, 0.5], [43.0704855, -89.3940291, 0.5], [43.0726343, -89.3958562, 0.5], [43.0703119, -89.3942462, 0.5], [43.0731887, -89.3953141, 0.5], [43.0709606, -89.3958077, 0.5], [43.0735179, -89.3915719, 0.5], [43.0706866, -89.3921644, 0.5], [43.0722774, -89.3916846, 0.5], [43.0706827, -89.3933671, 0.5], [43.071802, -89.3962143, 0.5], [43.0703092, -89.3941459, 0.5], [43.072799, -89.3959645, 0.5], [43.0704857, -89.3941476, 0.5], [43.0712567, -89.3915318, 0.5], [43.0726395, -89.3962301, 0.5], [43.0708962, -89.3924359, 0.5], [43.0736267, -89.3917327, 0.5], [43.0707873, -89.3957928, 0.5], [43.0727968, -89.3958508, 0.5], [43.0709681, -89.3960381, 0.5], [43.0707979, -89.3958093, 0.5], [43.071444, -89.3967478, 0.5], [43.0711909, -89.3914509, 0.5], [43.0730789, -89.39572, 0.5], [43.0702957, -89.3940265, 0.5], [43.0704849, -89.3937587, 0.5], [43.0719406, -89.3973493, 0.5], [43.0720343, -89.3913615, 0.5], [43.0725953, -89.3964887, 0.5], [43.0711444, -89.3913697, 0.5], [43.0713439, -89.3967501, 0.5], [43.0702908, -89.3941451, 0.5], [43.0713905, -89.3913423, 0.5], [43.0733191, -89.3954699, 0.5], [43.0726428, -89.3964875, 0.5], [43.0714133, -89.3917246, 0.5], [43.0705041, -89.3925988, 0.5], [43.0702972, -89.3938334, 0.5], [43.0708018, -89.3960266, 0.5], [43.071199, -89.3914394, 0.5], [43.0714364, -89.3914074, 0.5], [43.071537, -89.3969176, 0.5], [43.0730758, -89.3959566, 0.5], [43.0703094, -89.394732, 0.5], [43.0721312, -89.3973272, 0.5], [43.0733768, -89.3953898, 0.5], [43.0733671, -89.3953746, 0.5], [43.0704385, -89.3925154, 0.5], [43.0719349, -89.3976458, 0.5], [43.0734181, -89.3954542, 0.5], [43.0707797, -89.396167, 0.5], [43.0738352, -89.39201, 0.5], [43.0713458, -89.3969777, 0.5], [43.0712744, -89.391185, 0.5], [43.0715152, -89.3911656, 0.5], [43.0733184, -89.3957227, 0.5], [43.0706492, -89.3927833, 0.5], [43.0737843, -89.392081, 0.5], [43.0733601, -89.3957213, 0.5], [43.0709555, -89.3911288, 0.5], [43.0703141, -89.3949715, 0.5], [43.0715696, -89.3912396, 0.5], [43.0714527, -89.3910805, 0.5], [43.0728586, -89.3910246, 0.5], [43.0721412, -89.3976268, 0.5], [43.0733156, -89.3959289, 0.5], [43.0739509, -89.3918422, 0.5], [43.0723838, -89.397338, 0.5], [43.0703289, -89.3958222, 0.5], [43.0716396, -89.3909896, 0.5], [43.0709746, -89.3967583, 0.5], [43.0702579, -89.3929471, 0.5], [43.0723834, -89.3972808, 0.5], [43.0703313, -89.3959143, 0.5], [43.0710972, -89.3909585, 0.5], [43.0703179, -89.3951958, 0.5], [43.0723856, -89.3974517, 0.5], [43.0739981, -89.3908897, 0.5], [43.0716963, -89.3910646, 0.5], [43.0727465, -89.3908781, 0.5], [43.0729832, -89.3908519, 0.5], [43.0715762, -89.3909058, 0.5], [43.0703262, -89.3956574, 0.5], [43.0740197, -89.390859, 0.5], [43.0701946, -89.3928606, 0.5], [43.0701626, -89.3909166, 0.5], [43.0696935, -89.3937437, 0.5], [43.0725502, -89.397332, 0.5], [43.069809, -89.3935821, 0.5], [43.0740776, -89.3909331, 0.5], [43.0703897, -89.3931272, 0.5], [43.0716342, -89.3980394, 0.5], [43.0735918, -89.395387, 0.5], [43.0703242, -89.3954439, 0.5], [43.0728694, -89.3907007, 0.5], [43.0741639, -89.3924472, 0.5], [43.0738558, -89.3910018, 0.5], [43.0724738, -89.3976226, 0.5], [43.0702664, -89.390745, 0.5], [43.0737695, -89.3948325, 0.5], [43.0724749, -89.3976583, 0.5], [43.0695745, -89.3935854, 0.5], [43.0729149, -89.390635, 0.5], [43.0725193, -89.3976212, 0.5], [43.0716432, -89.3906611, 0.5], [43.0696842, -89.3934223, 0.5], [43.0725203, -89.397657, 0.5], [43.0738379, -89.3957054, 0.5], [43.0725578, -89.3976216, 0.5], [43.0738172, -89.3948925, 0.5], [43.0737229, -89.3959222, 0.5], [43.0725592, -89.3976558, 0.5], [43.0737671, -89.3908911, 0.5], [43.0738678, -89.3957051, 0.5], [43.0721566, -89.3982524, 0.5], [43.0724698, -89.3974498, 0.5], [43.0714385, -89.398037, 0.5], [43.071695, -89.3907377, 0.5], [43.0721718, -89.3982516, 0.5], [43.074052, -89.3926004, 0.5], [43.0701846, -89.3964152, 0.5], [43.0742897, -89.3926055, 0.5], [43.0700701, -89.3960668, 0.5], [43.0727293, -89.390523, 0.5], [43.0737572, -89.3960028, 0.5], [43.0738688, -89.3956327, 0.5], [43.0737209, -89.3958187, 0.5], [43.0701626, -89.3909166, 0.5], [43.0725169, -89.3974468, 0.5], [43.0738093, -89.3959213, 0.5], [43.0713825, -89.3980371, 0.5], [43.073868, -89.3958137, 0.5], [43.0739487, -89.3957042, 0.5], [43.0709894, -89.3973888, 0.5], [43.0733265, -89.396635, 0.5], [43.0730943, -89.3970094, 0.5], [43.0736246, -89.3946511, 0.5], [43.0714436, -89.3983509, 0.5], [43.0720484, -89.398254, 0.5], [43.0743244, -89.3907461, 0.5], [43.0724325, -89.3904625, 0.5], [43.0738421, -89.3960003, 0.5], [43.0738073, -89.395816, 0.5], [43.0714364, -89.3978656, 0.5], [43.0739491, -89.3958104, 0.5], [43.0733044, -89.3904024, 0.5], [43.0730867, -89.3903903, 0.5], [43.0730192, -89.3970094, 0.5], [43.073647, -89.3913004, 0.5], [43.0730188, -89.3969929, 0.5], [43.0733303, -89.3904339, 0.5], [43.0694658, -89.394871, 0.5], [43.0741783, -89.3927638, 0.5], [43.0721589, -89.3985148, 0.5], [43.0732116, -89.3966363, 0.5], [43.0742676, -89.3906686, 0.5], [43.0724906, -89.3903941, 0.5], [43.0700141, -89.3964877, 0.5], [43.0700313, -89.3904391, 0.5], [43.0707954, -89.3972741, 0.5], [43.0721757, -89.3985137, 0.5], [43.0718359, -89.3903874, 0.5], [43.07324, -89.3903241, 0.5], [43.0708246, -89.3974059, 0.5], [43.0731417, -89.3903161, 0.5], [43.0731431, -89.3904627, 0.5], [43.0744385, -89.3924027, 0.5], [43.0739068, -89.3954824, 0.5], [43.0730221, -89.3971322, 0.5], [43.0730973, -89.3972351, 0.5], [43.0709983, -89.3976414, 0.5], [43.071423, -89.390335, 0.5], [43.0730689, -89.3973162, 0.5], [43.0742355, -89.3928357, 0.5], [43.0694449, -89.3931086, 0.5], [43.0708255, -89.3974616, 0.5], [43.0735667, -89.3911948, 0.5], [43.0729989, -89.3902792, 0.5], [43.0730668, -89.3972351, 0.5], [43.0695336, -89.3950312, 0.5], [43.0718904, -89.3904612, 0.5], [43.0730992, -89.3973159, 0.5], [43.0740508, -89.395918, 0.5], [43.0720524, -89.3985176, 0.5], [43.0735496, -89.3966325, 0.5], [43.0696007, -89.3958477, 0.5], [43.0735921, -89.3914596, 0.5], [43.074372, -89.3923136, 0.5], [43.070826, -89.3975417, 0.5], [43.0725093, -89.3902439, 0.5], [43.0745161, -89.3925067, 0.5], [43.0709004, -89.3974601, 0.5], [43.0705926, -89.3902847, 0.5], [43.0693902, -89.393188, 0.5], [43.0742948, -89.3927506, 0.5], [43.0722594, -89.3902333, 0.5], [43.0740873, -89.395995, 0.5], [43.0719558, -89.398988, 0.5], [43.0740556, -89.3929363, 0.5], [43.0696031, -89.395937, 0.5], [43.0740494, -89.3958072, 0.5], [43.0741373, -89.3959163, 0.5], [43.0699128, -89.3906245, 0.5], [43.0734755, -89.3901628, 0.5], [43.0695709, -89.395223, 0.5], [43.0695956, -89.3956981, 0.5], [43.0725084, -89.3901314, 0.5], [43.0708287, -89.3976569, 0.5], [43.072215, -89.3901746, 0.5], [43.0723116, -89.390157, 0.5], [43.0719549, -89.3990924, 0.5], [43.0729927, -89.3901193, 0.5], [43.0741673, -89.3959914, 0.5], [43.0724246, -89.390133, 0.5], [43.0739896, -89.3928491, 0.5], [43.074136, -89.3958055, 0.5], [43.0734114, -89.3900808, 0.5], [43.0730835, -89.3976121, 0.5], [43.0701944, -89.3970484, 0.5], [43.0704793, -89.3901287, 0.5], [43.0719529, -89.3992015, 0.5], [43.0729336, -89.3900419, 0.5], [43.0707185, -89.3901094, 0.5], [43.0721657, -89.3989904, 0.5], [43.073344, -89.3973339, 0.5], [43.0744678, -89.3912524, 0.5], [43.0696333, -89.3928351, 0.5], [43.0744609, -89.3931227, 0.5], [43.0695874, -89.3954619, 0.5], [43.0723336, -89.3900039, 0.5], [43.0720949, -89.3900158, 0.5], [43.0736422, -89.3963512, 0.5], [43.0721617, -89.3990865, 0.5], [43.0728554, -89.3969224, 0.5], [43.0744689, -89.3957987, 0.5], [43.0746678, -89.3899384, 0.5], [43.0714947, -89.3900684, 0.5], [43.0742907, -89.3940951, 0.5], [43.0714556, -89.3991003, 0.5], [43.0745159, -89.3930406, 0.5], [43.0744133, -89.3959122, 0.5], [43.0726762, -89.3898847, 0.5], [43.0700256, -89.396972, 0.5], [43.0747185, -89.390189, 0.5], [43.0747674, -89.3932053, 0.5], [43.0747481, -89.391971, 0.5], [43.0726919, -89.3899044, 0.5], [43.074736, -89.3916273, 0.5], [43.0721572, -89.3991982, 0.5], [43.0706026, -89.3899541, 0.5], [43.0708345, -89.3906176, 0.5], [43.0747698, -89.3931888, 0.5], [43.0691882, -89.394286, 0.5], [43.0743366, -89.3941547, 0.5], [43.0708465, -89.3899317, 0.5], [43.0701429, -89.3909437, 0.5], [43.0747159, -89.3902517, 0.5], [43.0733494, -89.3975975, 0.5], [43.0692434, -89.3959724, 0.5], [43.0701626, -89.3909166, 0.5], [43.0722119, -89.3898604, 0.5], [43.0727491, -89.3897777, 0.5], [43.0727639, -89.3898087, 0.5], [43.0735644, -89.3933026, 0.5], [43.0728753, -89.3897152, 0.5], [43.0746978, -89.3897232, 0.5], [43.0722129, -89.389749, 0.5], [43.0692435, -89.3960936, 0.5], [43.0693293, -89.3959224, 0.5], [43.0688914, -89.3927142, 0.5], [43.0749149, -89.3931957, 0.5], [43.0747245, -89.3934231, 0.5], [43.0692811, -89.3941515, 0.5], [43.0704786, -89.3898084, 0.5], [43.0747043, -89.3896468, 0.5], [43.0722824, -89.3897501, 0.5], [43.0721318, -89.3897477, 0.5], [43.0690146, -89.3925443, 0.5], [43.0749139, -89.3931502, 0.5], [43.0748671, -89.3902464, 0.5], [43.0707273, -89.3897776, 0.5], [43.0747314, -89.3934647, 0.5], [43.0709679, -89.3904439, 0.5], [43.0735989, -89.3896933, 0.5], [43.0735918, -89.3896842, 0.5], [43.0729217, -89.3895751, 0.5], [43.0709746, -89.3897538, 0.5], [43.0744561, -89.3938424, 0.5], [43.0748911, -89.391737, 0.5], [43.0719636, -89.399737, 0.5], [43.0748844, -89.3914114, 0.5], [43.0724668, -89.3990744, 0.5], [43.0723936, -89.399192, 0.5], [43.0725778, -89.3896552, 0.5], [43.073644, -89.3897508, 0.5], [43.0726169, -89.3895986, 0.5], [43.0722144, -89.3895688, 0.5], [43.0745087, -89.393908, 0.5], [43.074812, -89.3957911, 0.5], [43.0748117, -89.3957691, 0.5], [43.0724687, -89.3991902, 0.5], [43.0748579, -89.3896429, 0.5], [43.0725316, -89.3895843, 0.5], [43.0749172, -89.3934265, 0.5], [43.0747812, -89.3936266, 0.5], [43.0744184, -89.3963948, 0.5], [43.0705954, -89.3899643, 0.5], [43.0720151, -89.3896041, 0.5], [43.0720715, -89.3997325, 0.5], [43.0748637, -89.3896697, 0.5], [43.0745453, -89.3937181, 0.5], [43.0744352, -89.3964034, 0.5], [43.0724158, -89.3895678, 0.5], [43.074887, -89.3957909, 0.5], [43.0698816, -89.39766, 0.5], [43.0719915, -89.3895708, 0.5], [43.0687389, -89.392924, 0.5], [43.0710972, -89.3902556, 0.5], [43.0708575, -89.3895935, 0.5], [43.0720455, -89.3895519, 0.5], [43.072393, -89.3895401, 0.5], [43.0747824, -89.3937156, 0.5], [43.0748796, -89.389976, 0.5], [43.0711055, -89.3895721, 0.5], [43.0749191, -89.3935298, 0.5], [43.0745944, -89.3937815, 0.5], [43.0744871, -89.3963871, 0.5], [43.0739023, -89.3973102, 0.5], [43.0702973, -89.3895664, 0.5], [43.0737543, -89.3894738, 0.5], [43.0710072, -89.3991216, 0.5], [43.0719486, -89.3895148, 0.5], [43.0719692, -89.4000134, 0.5], [43.0720832, -89.3894873, 0.5], [43.069367, -89.3895642, 0.5], [43.0749593, -89.3957703, 0.5], [43.071935, -89.3896583, 0.5], [43.0737515, -89.3975919, 0.5], [43.0750461, -89.3915008, 0.5], [43.0697916, -89.3977364, 0.5], [43.0724005, -89.3995054, 0.5], [43.0744367, -89.3965915, 0.5], [43.0686522, -89.392399, 0.5], [43.0721225, -89.3896541, 0.5], [43.07101, -89.399217, 0.5], [43.0739024, -89.3974255, 0.5], [43.0702411, -89.3978588, 0.5], [43.0743784, -89.3965458, 0.5], [43.0710116, -89.3990046, 0.5], [43.0720079, -89.3894359, 0.5], [43.0718782, -89.3994285, 0.5], [43.0687773, -89.3922186, 0.5], [43.0751465, -89.392837, 0.5], [43.068622, -89.3923573, 0.5], [43.0686339, -89.3927597, 0.5], [43.0712114, -89.3900782, 0.5], [43.0751111, -89.3914095, 0.5], [43.0749073, -89.3926525, 0.5], [43.0686042, -89.3923847, 0.5], [43.0724831, -89.3899567, 0.5], [43.0688361, -89.3931502, 0.5], [43.0751163, -89.3928011, 0.5], [43.070986, -89.3894116, 0.5], [43.0749223, -89.3926519, 0.5], [43.071227, -89.389399, 0.5], [43.0751553, -89.3905878, 0.5], [43.0718388, -89.3893707, 0.5], [43.0728167, -89.3990655, 0.5], [43.0720636, -89.389362, 0.5], [43.0708375, -89.3991267, 0.5], [43.0750888, -89.3927653, 0.5], [43.0692521, -89.389722, 0.5], [43.0717886, -89.4000197, 0.5], [43.0685689, -89.3931579, 0.5], [43.0692483, -89.3894036, 0.5], [43.0701528, -89.3893735, 0.5], [43.0750572, -89.3913408, 0.5], [43.0700559, -89.397926, 0.5], [43.0721732, -89.3893142, 0.5], [43.0733665, -89.3983868, 0.5], [43.0751647, -89.3913328, 0.5], [43.0696964, -89.3975533, 0.5], [43.0752239, -89.392725, 0.5], [43.0739328, -89.3975417, 0.5], [43.0741159, -89.3892316, 0.5], [43.0687497, -89.3961039, 0.5], [43.0695068, -89.3893551, 0.5], [43.0733656, -89.3984279, 0.5], [43.0708372, -89.3992211, 0.5], [43.0718972, -89.3892885, 0.5], [43.0741314, -89.3892515, 0.5], [43.0752176, -89.3904928, 0.5], [43.0749538, -89.3954633, 0.5], [43.0739477, -89.3976524, 0.5], [43.0722077, -89.3892681, 0.5], [43.0708346, -89.3990056, 0.5], [43.0739751, -89.3975331, 0.5], [43.0687481, -89.3960479, 0.5], [43.0696853, -89.3915828, 0.5], [43.0751081, -89.3926377, 0.5], [43.075083, -89.3896551, 0.5], [43.070855, -89.3892707, 0.5], [43.0713378, -89.3898652, 0.5], [43.0752799, -89.3926449, 0.5], [43.0740138, -89.3975277, 0.5], [43.075088, -89.3926663, 0.5], [43.0687912, -89.3961832, 0.5], [43.0750813, -89.3926138, 0.5], [43.0722461, -89.3892143, 0.5], [43.069448, -89.3892773, 0.5], [43.0711081, -89.3892389, 0.5], [43.0689371, -89.392005, 0.5], [43.0687032, -89.3933314, 0.5], [43.0749519, -89.3953569, 0.5], [43.0700588, -89.3980993, 0.5], [43.0739736, -89.3974229, 0.5], [43.0684604, -89.3930129, 0.5], [43.0742296, -89.3890963, 0.5], [43.0733228, -89.3940319, 0.5], [43.0691351, -89.3895694, 0.5], [43.0732454, -89.3984299, 0.5], [43.0753235, -89.3925836, 0.5], [43.0731107, -89.3989598, 0.5], [43.0740135, -89.3890921, 0.5], [43.0750252, -89.3895765, 0.5], [43.068438, -89.3927086, 0.5], [43.0750048, -89.3926293, 0.5], [43.0700212, -89.3895459, 0.5], [43.0718101, -89.3891455, 0.5], [43.070159, -89.3982558, 0.5], [43.0741106, -89.3975178, 0.5], [43.0700533, -89.3976656, 0.5], [43.0751117, -89.3924972, 0.5], [43.0753256, -89.390823, 0.5], [43.0714037, -89.3896357, 0.5], [43.0748788, -89.3953575, 0.5], [43.0696295, -89.3891858, 0.5], [43.0750208, -89.3908548, 0.5], [43.0714282, -89.3891356, 0.5], [43.0752026, -89.3891785, 0.5], [43.074321, -89.3973017, 0.5], [43.0719802, -89.4005782, 0.5], [43.0695659, -89.3914211, 0.5], [43.0731182, -89.3990618, 0.5], [43.0748233, -89.3965824, 0.5], [43.0753853, -89.3924969, 0.5], [43.0709737, -89.3894291, 0.5], [43.0751182, -89.3924136, 0.5], [43.07217, -89.400401, 0.5], [43.0685078, -89.3918776, 0.5], [43.0690489, -89.3921525, 0.5], [43.075153, -89.3891172, 0.5], [43.0690389, -89.3891282, 0.5], [43.0736465, -89.3983817, 0.5], [43.0707868, -89.3995534, 0.5], [43.0752574, -89.3892478, 0.5], [43.0695689, -89.3891049, 0.5], [43.0743214, -89.3974106, 0.5], [43.0741117, -89.3889383, 0.5], [43.0731258, -89.3991635, 0.5], [43.0730742, -89.3889361, 0.5], [43.074902, -89.3965823, 0.5], [43.0754408, -89.3925683, 0.5], [43.074114, -89.3977002, 0.5], [43.073086, -89.3889523, 0.5], [43.0683203, -89.3919347, 0.5], [43.0685522, -89.3952271, 0.5], [43.0754326, -89.3909606, 0.5], [43.068556, -89.392875, 0.5], [43.0684507, -89.3919647, 0.5], [43.0753829, -89.3928132, 0.5], [43.0689881, -89.3892049, 0.5], [43.0698948, -89.3918663, 0.5], [43.0754361, -89.3906498, 0.5], [43.0715407, -89.3889746, 0.5], [43.0721804, -89.4005451, 0.5], [43.0730314, -89.3888696, 0.5], [43.0697543, -89.3890069, 0.5], [43.0708467, -89.399699, 0.5], [43.0720281, -89.3889023, 0.5], [43.0710238, -89.3999416, 0.5], [43.0728802, -89.3889134, 0.5], [43.0753086, -89.3954558, 0.5], [43.0720397, -89.388884, 0.5], [43.0691268, -89.3889955, 0.5], [43.0683688, -89.391857, 0.5], [43.0733748, -89.3989556, 0.5], [43.0722916, -89.4005231, 0.5], [43.0697901, -89.3897307, 0.5], [43.0728991, -89.3888867, 0.5], [43.0753283, -89.3893075, 0.5], [43.0753335, -89.3899958, 0.5], [43.0753228, -89.3927413, 0.5], [43.0707563, -89.3997548, 0.5], [43.0682555, -89.3929659, 0.5], [43.072849, -89.3888755, 0.5], [43.0684567, -89.3952571, 0.5], [43.0687346, -89.3966609, 0.5], [43.0719685, -89.3889034, 0.5], [43.0707511, -89.399789, 0.5], [43.0728707, -89.3888443, 0.5], [43.0696948, -89.3889252, 0.5], [43.070849, -89.3998151, 0.5], [43.07522, -89.3922795, 0.5], [43.0703264, -89.3991649, 0.5], [43.0709399, -89.3999432, 0.5], [43.075307, -89.3953507, 0.5], [43.0719969, -89.3888841, 0.5], [43.0729474, -89.3889898, 0.5], [43.0733777, -89.399051, 0.5], [43.073204, -89.3887553, 0.5], [43.0744208, -89.3975123, 0.5], [43.0755451, -89.3908017, 0.5], [43.0687873, -89.3966949, 0.5], [43.0688805, -89.3899268, 0.5], [43.0705593, -89.399556, 0.5], [43.0729634, -89.3889669, 0.5], [43.0752698, -89.3892303, 0.5], [43.07199, -89.4009822, 0.5], [43.0707998, -89.3998166, 0.5], [43.070284, -89.3991655, 0.5], [43.0753537, -89.3953528, 0.5], [43.075585, -89.392209, 0.5], [43.0734273, -89.3990496, 0.5], [43.0688521, -89.3902681, 0.5], [43.0739605, -89.3983394, 0.5], [43.0711786, -89.3888071, 0.5], [43.0705127, -89.3995565, 0.5], [43.0737271, -89.3887109, 0.5], [43.0733796, -89.3991618, 0.5], [43.0681647, -89.3937228, 0.5], [43.0749387, -89.3946231, 0.5], [43.0744196, -89.3974074, 0.5], [43.0702195, -89.3991676, 0.5], [43.0746866, -89.3882142, 0.5], [43.0689391, -89.3900031, 0.5], [43.0717669, -89.3887267, 0.5], [43.0706769, -89.3887793, 0.5], [43.0732743, -89.3886574, 0.5], [43.0756302, -89.3912081, 0.5], [43.0683577, -89.3931609, 0.5], [43.0701679, -89.3986542, 0.5], [43.0681185, -89.3922827, 0.5], [43.0688015, -89.3901996, 0.5], [43.0687957, -89.3898162, 0.5], [43.072185, -89.4009016, 0.5], [43.0717276, -89.3887179, 0.5], [43.073045, -89.388681, 0.5], [43.0741076, -89.3981826, 0.5], [43.0756591, -89.3921058, 0.5], [43.0748649, -89.3946246, 0.5], [43.0680956, -89.3922518, 0.5], [43.0721757, -89.4009369, 0.5], [43.0732285, -89.3885876, 0.5], [43.0756178, -89.3930995, 0.5], [43.0718128, -89.3886427, 0.5], [43.0756898, -89.3911231, 0.5], [43.0733424, -89.3887496, 0.5], [43.0741058, -89.3980977, 0.5], [43.0756998, -89.3920397, 0.5], [43.0756685, -89.3903081, 0.5], [43.0757128, -89.392174, 0.5], [43.0712933, -89.3886434, 0.5], [43.0718085, -89.3886009, 0.5], [43.0731077, -89.3887615, 0.5], [43.074833, -89.3972853, 0.5], [43.0748327, -89.3972446, 0.5], [43.0718592, -89.3886515, 0.5], [43.068713, -89.388702, 0.5], [43.0700084, -89.3897242, 0.5], [43.0741905, -89.3982231, 0.5], [43.0748311, -89.3882191, 0.5], [43.0700693, -89.3991751, 0.5], [43.0718806, -89.388655, 0.5], [43.0718335, -89.3885569, 0.5], [43.068016, -89.3924248, 0.5], [43.0736549, -89.3990433, 0.5], [43.0686979, -89.3904792, 0.5], [43.0680169, -89.3939353, 0.5], [43.0741924, -89.3983363, 0.5], [43.0757268, -89.3903866, 0.5], [43.0729314, -89.3885192, 0.5], [43.0756906, -89.3923694, 0.5], [43.0679873, -89.3914877, 0.5], [43.0757058, -89.3954598, 0.5], [43.0746841, -89.3879182, 0.5], [43.0755925, -89.3902147, 0.5], [43.0709944, -89.3885642, 0.5], [43.0715627, -89.3885956, 0.5], [43.0746843, -89.3878857, 0.5], [43.07007, -89.3894405, 0.5], [43.0686504, -89.3904151, 0.5], [43.0680946, -89.3913348, 0.5], [43.0731432, -89.3998868, 0.5], [43.0708592, -89.4003295, 0.5], [43.0680562, -89.3940162, 0.5], [43.0748352, -89.3974631, 0.5], [43.0743115, -89.3982194, 0.5], [43.0734549, -89.388902, 0.5], [43.06795, -89.3923357, 0.5], [43.0679533, -89.3933768, 0.5], [43.0711558, -89.4004659, 0.5], [43.0735153, -89.3888186, 0.5], [43.0758091, -89.3914542, 0.5], [43.0756431, -89.3897228, 0.5], [43.0749855, -89.3972292, 0.5], [43.0721782, -89.4012383, 0.5], [43.0756332, -89.3922899, 0.5], [43.0734776, -89.3883861, 0.5], [43.0686021, -89.3888669, 0.5], [43.0710339, -89.4006138, 0.5], [43.0710492, -89.3884875, 0.5], [43.0681058, -89.3925463, 0.5], [43.068601, -89.3885414, 0.5], [43.0686114, -89.3903013, 0.5], [43.0685979, -89.3885458, 0.5], [43.0710426, -89.4006145, 0.5], [43.074986, -89.397257, 0.5], [43.0757846, -89.3914886, 0.5], [43.0716994, -89.3884023, 0.5], [43.0708031, -89.4003321, 0.5], [43.0733893, -89.3996442, 0.5], [43.0757049, -89.3952512, 0.5], [43.0743095, -89.3981125, 0.5], [43.0749177, -89.3974607, 0.5], [43.0678874, -89.3913449, 0.5], [43.0758723, -89.3913654, 0.5], [43.0753879, -89.3915543, 0.5], [43.0733953, -89.3997047, 0.5], [43.0702584, -89.398299, 0.5], [43.0735345, -89.3890097, 0.5], [43.0715391, -89.4010389, 0.5], [43.0722697, -89.4012377, 0.5], [43.0748283, -89.3878834, 0.5], [43.0758745, -89.395456, 0.5], [43.0744333, -89.3982157, 0.5], [43.0758913, -89.3917745, 0.5], [43.0721801, -89.4013746, 0.5], [43.0679903, -89.3911988, 0.5], [43.0715218, -89.4010396, 0.5], [43.0744564, -89.3982162, 0.5], [43.0749169, -89.3973711, 0.5], [43.0708568, -89.3887568, 0.5], [43.0749933, -89.3974589, 0.5], [43.0755415, -89.3898671, 0.5], [43.0678362, -89.3935274, 0.5], [43.0735818, -89.3882521, 0.5], [43.0685664, -89.3960282, 0.5], [43.0758548, -89.3917218, 0.5], [43.0750167, -89.3974586, 0.5], [43.07593, -89.3913039, 0.5], [43.0732638, -89.3996468, 0.5], [43.0689219, -89.3974142, 0.5], [43.0733612, -89.3882345, 0.5], [43.0754077, -89.3946253, 0.5], [43.0684891, -89.3887048, 0.5], [43.0759426, -89.3918476, 0.5], [43.073581, -89.3882132, 0.5], [43.0708649, -89.4006175, 0.5], [43.0715211, -89.4009169, 0.5], [43.0721826, -89.4015123, 0.5], [43.0708661, -89.4006539, 0.5], [43.0759662, -89.3916702, 0.5], [43.0758632, -89.3952312, 0.5], [43.0739855, -89.3990336, 0.5], [43.0758783, -89.3913733, 0.5], [43.0677662, -89.3918114, 0.5], [43.0754738, -89.3899632, 0.5], [43.07157, -89.3882487, 0.5], [43.0700363, -89.3882864, 0.5], [43.0723347, -89.4013736, 0.5], [43.0702927, -89.4000092, 0.5], [43.0682174, -89.3943693, 0.5], [43.0729395, -89.3997473, 0.5], [43.0759512, -89.3927162, 0.5], [43.0722694, -89.401509, 0.5], [43.0677207, -89.3917413, 0.5], [43.0739836, -89.3989085, 0.5], [43.0760906, -89.3954392, 0.5], [43.0700907, -89.3883578, 0.5], [43.0742022, -89.3989112, 0.5], [43.0734779, -89.3880659, 0.5], [43.071043, -89.4010412, 0.5], [43.076053, -89.3911323, 0.5], [43.0710505, -89.4010552, 0.5], [43.0741134, -89.3990301, 0.5], [43.073666, -89.3997154, 0.5], [43.0760752, -89.3918089, 0.5], [43.0759111, -89.3881693, 0.5], [43.0681622, -89.3909407, 0.5], [43.0758865, -89.3885132, 0.5], [43.0760852, -89.3915089, 0.5], [43.0676659, -89.3910579, 0.5], [43.0759251, -89.3881494, 0.5], [43.0677, -89.3944246, 0.5], [43.0731546, -89.4004667, 0.5], [43.0760895, -89.3953351, 0.5], [43.0683278, -89.3881907, 0.5], [43.0729716, -89.3998969, 0.5], [43.0716926, -89.3884119, 0.5], [43.0742041, -89.3990277, 0.5], [43.0722211, -89.3880214, 0.5], [43.0741153, -89.3991526, 0.5], [43.0758267, -89.3884422, 0.5], [43.0677488, -89.3908762, 0.5], [43.0677145, -89.3909915, 0.5], [43.0682228, -89.391025, 0.5], [43.0722409, -89.3880459, 0.5], [43.0749991, -89.3979137, 0.5], [43.0715481, -89.4015532, 0.5], [43.0676408, -89.3943176, 0.5], [43.0715306, -89.4015545, 0.5], [43.0708708, -89.4010352, 0.5], [43.0757219, -89.3962229, 0.5], [43.0682663, -89.3882899, 0.5], [43.0750225, -89.3979133, 0.5], [43.0708748, -89.4010437, 0.5], [43.0742067, -89.39915, 0.5], [43.0687439, -89.3937074, 0.5], [43.0717669, -89.387992, 0.5], [43.0748459, -89.3982069, 0.5], [43.0708454, -89.4010359, 0.5], [43.0760333, -89.3883043, 0.5], [43.0715313, -89.4015938, 0.5], [43.0740975, -89.3874804, 0.5], [43.0761898, -89.3916475, 0.5], [43.0715494, -89.4016277, 0.5], [43.0740903, -89.3874833, 0.5], [43.0721891, -89.4019517, 0.5], [43.0760313, -89.3880078, 0.5], [43.0676888, -89.3909566, 0.5], [43.0717836, -89.3880144, 0.5], [43.0715317, -89.4016276, 0.5], [43.0702415, -89.3879955, 0.5], [43.0757919, -89.3962213, 0.5], [43.0743501, -89.3990237, 0.5], [43.0684462, -89.3880345, 0.5], [43.0749264, -89.3981546, 0.5], [43.0763539, -89.3954294, 0.5], [43.070804, -89.401108, 0.5], [43.0754422, -89.3974559, 0.5], [43.0742024, -89.3873219, 0.5], [43.0677821, -89.394685, 0.5], [43.0744658, -89.398905, 0.5], [43.0749269, -89.3982048, 0.5], [43.0705129, -89.3879297, 0.5], [43.0720915, -89.3878497, 0.5], [43.0702948, -89.3880653, 0.5], [43.0696964, -89.3996583, 0.5], [43.0731587, -89.4007897, 0.5], [43.0734053, -89.4004431, 0.5], [43.0733924, -89.4004646, 0.5], [43.0720295, -89.4023286, 0.5], [43.0743508, -89.3991242, 0.5], [43.07537, -89.3874504, 0.5], [43.0675248, -89.3946864, 0.5], [43.0750021, -89.3981528, 0.5], [43.0758827, -89.3962014, 0.5], [43.0754432, -89.397537, 0.5], [43.0720234, -89.4023524, 0.5], [43.0743508, -89.3991458, 0.5], [43.0763528, -89.3953297, 0.5], [43.0707062, -89.4010399, 0.5], [43.0731324, -89.4008144, 0.5], [43.0757249, -89.3878848, 0.5], [43.0753864, -89.387467, 0.5], [43.0757264, -89.396457, 0.5], [43.0761349, -89.3881596, 0.5], [43.0754408, -89.3973473, 0.5], [43.0739856, -89.3873527, 0.5], [43.0750271, -89.3981529, 0.5], [43.0718817, -89.3881454, 0.5], [43.0716016, -89.3877714, 0.5], [43.0744672, -89.3990206, 0.5], [43.0674721, -89.3940663, 0.5], [43.0742104, -89.3993984, 0.5], [43.0762991, -89.3912026, 0.5], [43.0757035, -89.3879131, 0.5], [43.0750485, -89.3981525, 0.5], [43.0676805, -89.3913615, 0.5], [43.0681598, -89.387866, 0.5], [43.0761641, -89.3884792, 0.5], [43.0715541, -89.4018964, 0.5], [43.0752722, -89.3872997, 0.5], [43.0710462, -89.4015663, 0.5], [43.0720246, -89.4024548, 0.5], [43.0757771, -89.3878163, 0.5], [43.0674203, -89.3922909, 0.5], [43.0740927, -89.3871885, 0.5], [43.0724304, -89.3877232, 0.5], [43.0715345, -89.4019, 0.5], [43.0763112, -89.3896997, 0.5], [43.0710466, -89.4016062, 0.5], [43.0680833, -89.3895911, 0.5], [43.0746257, -89.3989037, 0.5], [43.0763504, -89.391269, 0.5], [43.0741371, -89.3994004, 0.5], [43.0737935, -89.3991619, 0.5], [43.0760616, -89.3889377, 0.5], [43.0703964, -89.3877759, 0.5], [43.0706233, -89.3877619, 0.5], [43.0746416, -89.3989035, 0.5], [43.0675818, -89.3948479, 0.5], [43.075738, -89.3972408, 0.5], [43.0674076, -89.3939777, 0.5], [43.0727041, -89.3993795, 0.5], [43.0710473, -89.4016436, 0.5], [43.0762194, -89.3883963, 0.5], [43.0680713, -89.3878755, 0.5], [43.0757379, -89.3972221, 0.5], [43.0673802, -89.392227, 0.5], [43.072911, -89.3876481, 0.5], [43.0727041, -89.399351, 0.5], [43.0722087, -89.4023202, 0.5], [43.0720222, -89.402571, 0.5], [43.0675642, -89.3941832, 0.5], [43.0762561, -89.3896323, 0.5], [43.072022, -89.4025826, 0.5], [43.072226, -89.4023339, 0.5], [43.0746697, -89.3867031, 0.5], [43.0755019, -89.387328, 0.5], [43.0673398, -89.390645, 0.5], [43.074612, -89.3990167, 0.5], [43.0709716, -89.4016089, 0.5], [43.0675417, -89.3948967, 0.5], [43.0760741, -89.3886139, 0.5], [43.0764024, -89.3910598, 0.5], [43.0748522, -89.3986459, 0.5], [43.0719915, -89.3876723, 0.5], [43.0755866, -89.387702, 0.5], [43.0674488, -89.3904921, 0.5], [43.0733926, -89.4007795, 0.5], [43.0753538, -89.396231, 0.5], [43.0720056, -89.387693, 0.5], [43.0729623, -89.3875728, 0.5], [43.0733985, -89.4007934, 0.5], [43.0753815, -89.3871555, 0.5], [43.0676214, -89.394976, 0.5], [43.0720185, -89.387634, 0.5], [43.0762926, -89.3883598, 0.5], [43.0736425, -89.4005288, 0.5], [43.0755643, -89.3877319, 0.5], [43.0746744, -89.3987836, 0.5], [43.0757398, -89.3974449, 0.5], [43.0722919, -89.402346, 0.5], [43.0676197, -89.3949949, 0.5], [43.0725525, -89.3877709, 0.5], [43.0765475, -89.3952005, 0.5], [43.0746151, -89.3991203, 0.5], [43.0742154, -89.3996895, 0.5], [43.0722139, -89.4024486, 0.5], [43.076454, -89.3911266, 0.5], [43.0675967, -89.3949714, 0.5], [43.0749321, -89.3986441, 0.5], [43.0722978, -89.3875591, 0.5], [43.0725583, -89.3875445, 0.5], [43.0756379, -89.3876331, 0.5], [43.0679495, -89.387998, 0.5], [43.0705085, -89.387617, 0.5], [43.0727904, -89.3992953, 0.5], [43.072613, -89.3992968, 0.5], [43.0725954, -89.3994486, 0.5], [43.0746157, -89.3991706, 0.5], [43.0679382, -89.3879883, 0.5], [43.0748542, -89.3987858, 0.5], [43.071414, -89.387521, 0.5], [43.0725744, -89.3875257, 0.5], [43.0764774, -89.3909488, 0.5], [43.0750138, -89.3985643, 0.5], [43.0728043, -89.3878036, 0.5], [43.0762431, -89.3884299, 0.5], [43.0759003, -89.3972206, 0.5], [43.0766053, -89.3951984, 0.5], [43.0676146, -89.3950887, 0.5], [43.074808, -89.3866987, 0.5], [43.072293, -89.4024454, 0.5], [43.0672732, -89.3922217, 0.5], [43.0749775, -89.3986786, 0.5], [43.0674353, -89.3950432, 0.5], [43.0748559, -89.3988997, 0.5], [43.0722064, -89.4025622, 0.5], [43.0726222, -89.3876835, 0.5], [43.0672137, -89.3904988, 0.5], [43.0763709, -89.3882487, 0.5], [43.0736641, -89.4004061, 0.5], [43.0735284, -89.4007855, 0.5], [43.0721076, -89.3878271, 0.5], [43.0746878, -89.3864627, 0.5], [43.0722901, -89.4021803, 0.5], [43.0713619, -89.3874514, 0.5], [43.0673343, -89.390338, 0.5], [43.0724829, -89.4023404, 0.5], [43.0765304, -89.3910175, 0.5], [43.0674067, -89.395085, 0.5], [43.0749587, -89.3987855, 0.5], [43.0708837, -89.4017658, 0.5], [43.0760531, -89.3908836, 0.5], [43.0733911, -89.4010088, 0.5], [43.0679283, -89.3876942, 0.5], [43.0758997, -89.3973295, 0.5], [43.0753535, -89.3964656, 0.5], [43.0675654, -89.3951512, 0.5], [43.0743567, -89.3996868, 0.5], [43.0673297, -89.3922988, 0.5], [43.0750452, -89.3987271, 0.5], [43.0672083, -89.39261, 0.5], [43.0705919, -89.3874922, 0.5], [43.0766056, -89.3953245, 0.5], [43.0759042, -89.3974413, 0.5], [43.067256, -89.3936685, 0.5], [43.0674972, -89.3951223, 0.5], [43.0674244, -89.3951377, 0.5], [43.0715623, -89.4023652, 0.5], [43.0736635, -89.4003087, 0.5], [43.0748574, -89.39901, 0.5], [43.0676183, -89.3951964, 0.5], [43.0675351, -89.3951634, 0.5], [43.0674968, -89.395145, 0.5], [43.0676905, -89.3952273, 0.5], [43.0736075, -89.4007803, 0.5], [43.0715394, -89.4023656, 0.5], [43.0705665, -89.38746, 0.5], [43.0671907, -89.3923467, 0.5], [43.0726773, -89.3876648, 0.5], [43.0673648, -89.3951553, 0.5], [43.071865, -89.3874334, 0.5], [43.0688434, -89.3992052, 0.5], [43.0678393, -89.3878235, 0.5], [43.0672535, -89.3951692, 0.5], [43.0749989, -89.3869444, 0.5], [43.0726871, -89.3873587, 0.5], [43.0764564, -89.3885677, 0.5], [43.070799, -89.4017616, 0.5], [43.0705396, -89.3874472, 0.5], [43.0758161, -89.3973343, 0.5], [43.0676292, -89.3952658, 0.5], [43.0759897, -89.3909753, 0.5], [43.0766271, -89.3925241, 0.5], [43.072445, -89.3873516, 0.5], [43.074803, -89.3864747, 0.5], [43.0705043, -89.4014365, 0.5], [43.0683795, -89.3873931, 0.5], [43.0706485, -89.3875608, 0.5], [43.0671521, -89.3925351, 0.5], [43.0765628, -89.3890227, 0.5], [43.0762705, -89.3881159, 0.5], [43.0733919, -89.4011603, 0.5], [43.0748589, -89.3991146, 0.5], [43.074937, -89.3990079, 0.5], [43.0677196, -89.3926861, 0.5], [43.0672418, -89.3924071, 0.5], [43.0715391, -89.4024698, 0.5], [43.0748298, -89.3864356, 0.5], [43.0742215, -89.4000506, 0.5], [43.070481, -89.3874383, 0.5], [43.0675731, -89.395297, 0.5], [43.0688475, -89.399086, 0.5], [43.0766295, -89.3898818, 0.5], [43.0671638, -89.3951686, 0.5], [43.071938, -89.3873324, 0.5], [43.0765424, -89.3947948, 0.5], [43.0745881, -89.3862439, 0.5], [43.0765318, -89.3947947, 0.5], [43.0677442, -89.3953959, 0.5], [43.0765297, -89.3884586, 0.5], [43.0671329, -89.393842, 0.5], [43.0671003, -89.3946091, 0.5], [43.076684, -89.3909524, 0.5], [43.0715405, -89.4025828, 0.5], [43.0762602, -89.3906672, 0.5], [43.0743026, -89.4000489, 0.5], [43.0732828, -89.401158, 0.5], [43.0676666, -89.3954429, 0.5], [43.0714428, -89.4024718, 0.5], [43.0736008, -89.4010194, 0.5], [43.0722838, -89.3872588, 0.5], [43.0727968, -89.3871993, 0.5], [43.0716374, -89.3872019, 0.5], [43.0750909, -89.3867824, 0.5], [43.070888, -89.4021027, 0.5], [43.0765817, -89.3887266, 0.5], [43.0767388, -89.3926687, 0.5], [43.0748615, -89.3992951, 0.5], [43.076677, -89.3891718, 0.5], [43.0753444, -89.398559, 0.5], [43.0767394, -89.3923692, 0.5], [43.0749095, -89.3863182, 0.5], [43.0738092, -89.400766, 0.5], [43.0716731, -89.3872493, 0.5], [43.0716573, -89.3871652, 0.5], [43.0766811, -89.3888528, 0.5], [43.07537, -89.3985587, 0.5], [43.0685041, -89.3872172, 0.5], [43.0766384, -89.3947267, 0.5], [43.0765967, -89.3885472, 0.5], [43.0707711, -89.3872386, 0.5], [43.0749648, -89.3992269, 0.5], [43.0766275, -89.3908789, 0.5], [43.0767677, -89.3926285, 0.5], [43.0716949, -89.3872146, 0.5], [43.0710592, -89.4023753, 0.5], [43.0707002, -89.401433, 0.5], [43.0716987, -89.3872089, 0.5], [43.0707386, -89.3872356, 0.5], [43.0671301, -89.3918708, 0.5], [43.0759858, -89.3937662, 0.5], [43.0753985, -89.3985583, 0.5], [43.074801, -89.3992965, 0.5], [43.0753318, -89.3986958, 0.5], [43.0714438, -89.4025841, 0.5], [43.0765273, -89.3888039, 0.5], [43.0707319, -89.3871951, 0.5], [43.0726857, -89.4024293, 0.5], [43.0753182, -89.3989382, 0.5], [43.0749556, -89.3992952, 0.5], [43.0754263, -89.398558, 0.5], [43.0753696, -89.3984781, 0.5], [43.070979, -89.4021018, 0.5], [43.0742629, -89.4001875, 0.5], [43.0742586, -89.399908, 0.5], [43.0766021, -89.3961709, 0.5], [43.0766229, -89.3946431, 0.5], [43.0670658, -89.3947866, 0.5], [43.0747066, -89.386072, 0.5], [43.0766544, -89.3886235, 0.5], [43.0677022, -89.3956082, 0.5], [43.0670249, -89.3939937, 0.5], [43.0708302, -89.3873057, 0.5], [43.0766498, -89.3882852, 0.5], [43.0753981, -89.3984778, 0.5], [43.0685439, -89.3992155, 0.5], [43.0766276, -89.3961703, 0.5], [43.07106, -89.4024798, 0.5], [43.0749942, -89.3993343, 0.5], [43.0767272, -89.3947584, 0.5], [43.0747311, -89.386074, 0.5], [43.0768061, -89.3911064, 0.5], [43.0684348, -89.3871265, 0.5], [43.0753501, -89.3988967, 0.5], [43.0676748, -89.3956218, 0.5], [43.0766262, -89.3961465, 0.5], [43.0691749, -89.3978994, 0.5], [43.0771684, -89.3954265, 0.5], [43.0715313, -89.3870587, 0.5], [43.0742291, -89.4003926, 0.5], [43.0749457, -89.3993751, 0.5], [43.071774, -89.387115, 0.5], [43.0759177, -89.3936764, 0.5], [43.0768474, -89.392513, 0.5], [43.076822, -89.3907582, 0.5], [43.0726872, -89.4025372, 0.5], [43.0735836, -89.3999086, 0.5], [43.076685, -89.3882355, 0.5], [43.0729013, -89.4023282, 0.5], [43.077085, -89.3951923, 0.5], [43.0669277, -89.3929891, 0.5], [43.0724421, -89.3870349, 0.5], [43.0767928, -89.3890069, 0.5], [43.0754414, -89.3986933, 0.5], [43.0715502, -89.3870263, 0.5], [43.0766645, -89.3870925, 0.5], [43.0753188, -89.3990605, 0.5], [43.0759134, -89.397995, 0.5], [43.0735609, -89.3999076, 0.5], [43.075049, -89.3992881, 0.5], [43.0746476, -89.3859856, 0.5], [43.0714999, -89.3870163, 0.5], [43.0738113, -89.4010094, 0.5], [43.0766296, -89.3962683, 0.5], [43.0766924, -89.3945448, 0.5], [43.0709847, -89.4024814, 0.5], [43.0742293, -89.4005188, 0.5], [43.0708927, -89.4023756, 0.5], [43.0747881, -89.3996718, 0.5], [43.0710606, -89.4025932, 0.5], [43.0706824, -89.4021036, 0.5], [43.0675969, -89.3956527, 0.5], [43.076718, -89.3883753, 0.5], [43.076809, -89.3947986, 0.5], [43.0754285, -89.398895, 0.5], [43.0767305, -89.388724, 0.5], [43.0715213, -89.3869888, 0.5], [43.0747939, -89.3859809, 0.5], [43.0668692, -89.3912884, 0.5], [43.0740215, -89.4007639, 0.5], [43.0724715, -89.3873143, 0.5], [43.0753538, -89.3991032, 0.5], [43.066893, -89.3927434, 0.5], [43.066947, -89.3954683, 0.5], [43.0729013, -89.4022387, 0.5], [43.0729021, -89.4024219, 0.5], [43.0717129, -89.3871936, 0.5], [43.0767657, -89.3906816, 0.5], [43.0698574, -89.3870674, 0.5], [43.0714599, -89.3871527, 0.5], [43.0668768, -89.3929209, 0.5], [43.0746869, -89.3859279, 0.5], [43.0684712, -89.3991025, 0.5], [43.0754603, -89.398933, 0.5], [43.0770894, -89.3953146, 0.5], [43.0759961, -89.3979932, 0.5], [43.0670031, -89.3930991, 0.5], [43.066914, -89.3941496, 0.5], [43.0747523, -89.3859267, 0.5], [43.0748669, -89.3996703, 0.5], [43.0722083, -89.4033376, 0.5], [43.0760196, -89.3979924, 0.5], [43.0668501, -89.3928072, 0.5], [43.0668138, -89.3912154, 0.5], [43.0715817, -89.3869111, 0.5], [43.0705964, -89.4021497, 0.5], [43.0741717, -89.4002925, 0.5], [43.0714157, -89.3869027, 0.5], [43.0747907, -89.399816, 0.5], [43.0769166, -89.3903196, 0.5], [43.0669465, -89.3928252, 0.5], [43.0754359, -89.3990966, 0.5], [43.0675219, -89.3871675, 0.5], [43.0767785, -89.3872433, 0.5], [43.0768901, -89.3946954, 0.5], [43.0668354, -89.39426, 0.5], [43.0725555, -89.3868757, 0.5], [43.0733099, -89.3864677, 0.5], [43.0765803, -89.394871, 0.5], [43.0683595, -89.3993072, 0.5], [43.0715713, -89.4030865, 0.5], [43.0675384, -89.3871416, 0.5], [43.0687283, -89.387516, 0.5], [43.0754659, -89.3990517, 0.5], [43.0706833, -89.4019104, 0.5], [43.0669038, -89.3917864, 0.5], [43.0713841, -89.3868601, 0.5], [43.0750692, -89.3996233, 0.5], [43.0712235, -89.3869199, 0.5], [43.0749494, -89.3996699, 0.5], [43.0708965, -89.4025961, 0.5], [43.0759175, -89.3982409, 0.5], [43.0721286, -89.4033379, 0.5], [43.0687095, -89.3878717, 0.5], [43.0734042, -89.4018498, 0.5], [43.0753404, -89.3993012, 0.5], [43.0674836, -89.3872277, 0.5], [43.0747246, -89.3997937, 0.5], [43.0668714, -89.3956391, 0.5], [43.0725917, -89.3868247, 0.5], [43.074869, -89.399814, 0.5], [43.0769649, -89.3903973, 0.5], [43.0697484, -89.3869301, 0.5], [43.0768484, -89.3885477, 0.5], [43.0734253, -89.3863138, 0.5], [43.0762026, -89.3934165, 0.5], [43.0766141, -89.3971955, 0.5], [43.0699668, -89.3869094, 0.5], [43.0668026, -89.3949862, 0.5], [43.071259, -89.3869662, 0.5], [43.0713414, -89.3870012, 0.5], [43.0742092, -89.4007605, 0.5], [43.0740245, -89.401023, 0.5], [43.0719587, -89.3868608, 0.5], [43.0667767, -89.3943477, 0.5], [43.0769856, -89.3895466, 0.5], [43.0683493, -89.3992031, 0.5], [43.0693901, -89.4007188, 0.5], [43.0757586, -89.3985512, 0.5], [43.0769538, -89.3884568, 0.5], [43.0667968, -89.39503, 0.5], [43.071324, -89.386779, 0.5], [43.0759192, -89.3983416, 0.5], [43.0765744, -89.3973038, 0.5], [43.0716702, -89.4030761, 0.5], [43.0668754, -89.3932809, 0.5], [43.0731779, -89.4023201, 0.5], [43.076568, -89.3974122, 0.5], [43.0762376, -89.393367, 0.5], [43.0712856, -89.3868329, 0.5], [43.0666922, -89.3897973, 0.5], [43.0706617, -89.402339, 0.5], [43.0683927, -89.3988452, 0.5], [43.0713408, -89.3867545, 0.5], [43.0768763, -89.3942845, 0.5], [43.0754494, -89.3992997, 0.5], [43.0749509, -89.399812, 0.5], [43.0766817, -89.3971905, 0.5], [43.0667044, -89.389781, 0.5], [43.0682302, -89.39931, 0.5], [43.0757395, -89.3986849, 0.5], [43.0763913, -89.3879433, 0.5], [43.0753424, -89.39944, 0.5], [43.0667942, -89.389661, 0.5], [43.0768934, -89.3942604, 0.5], [43.0714485, -89.403159, 0.5], [43.0732923, -89.4018244, 0.5], [43.0761403, -89.3863926, 0.5], [43.0770397, -89.3894786, 0.5], [43.0757609, -89.3986844, 0.5], [43.0682025, -89.3993132, 0.5], [43.0742099, -89.4006289, 0.5], [43.0682351, -89.3993618, 0.5], [43.0731796, -89.4024125, 0.5], [43.0711067, -89.3867633, 0.5], [43.0770198, -89.388544, 0.5], [43.0712629, -89.3866946, 0.5], [43.0769037, -89.386757, 0.5], [43.0770754, -89.3904018, 0.5], [43.0667922, -89.3896176, 0.5], [43.0724507, -89.4033368, 0.5], [43.0750721, -89.3998641, 0.5], [43.0736744, -89.401849, 0.5], [43.0753986, -89.3994389, 0.5], [43.0682087, -89.3993632, 0.5], [43.0760252, -89.3862354, 0.5], [43.0720287, -89.4039335, 0.5], [43.0710935, -89.3867451, 0.5], [43.0743377, -89.4007575, 0.5], [43.0770761, -89.38967, 0.5], [43.0698617, -89.3867699, 0.5], [43.0682156, -89.3992063, 0.5], [43.0769666, -89.391155, 0.5], [43.0720349, -89.4039569, 0.5], [43.0751023, -89.399864, 0.5], [43.0666078, -89.3914924, 0.5], [43.0671145, -89.391612, 0.5], [43.0724513, -89.4033848, 0.5], [43.0754503, -89.3994379, 0.5], [43.0681194, -89.3961972, 0.5], [43.068188, -89.399206, 0.5], [43.0770509, -89.3897002, 0.5], [43.0771012, -89.3897043, 0.5], [43.0731814, -89.4025115, 0.5], [43.066691, -89.3935365, 0.5], [43.0721317, -89.3866245, 0.5], [43.0677504, -89.3961532, 0.5], [43.0770173, -89.3903224, 0.5], [43.0718204, -89.3866733, 0.5], [43.0753639, -89.3996187, 0.5], [43.0771342, -89.389603, 0.5], [43.0749538, -89.4000285, 0.5], [43.0735863, -89.3860801, 0.5], [43.0719656, -89.403848, 0.5], [43.0768257, -89.3897518, 0.5], [43.072036, -89.4040828, 0.5], [43.0771628, -89.3905222, 0.5], [43.0750744, -89.4000279, 0.5], [43.0754005, -89.3996178, 0.5], [43.0674019, -89.3868945, 0.5], [43.0771542, -89.3896293, 0.5], [43.0727825, -89.386551, 0.5], [43.0680345, -89.3962439, 0.5], [43.0741627, -89.3998007, 0.5], [43.0665278, -89.389666, 0.5], [43.0770188, -89.3869073, 0.5], [43.075744, -89.3992801, 0.5], [43.0730617, -89.3861504, 0.5], [43.0734079, -89.402308, 0.5], [43.0754008, -89.3996571, 0.5], [43.0759247, -89.398675, 0.5], [43.0727664, -89.3865281, 0.5], [43.0666748, -89.3894664, 0.5], [43.0754369, -89.399617, 0.5], [43.0736777, -89.4020625, 0.5], [43.0693964, -89.4011425, 0.5], [43.0772161, -89.3919765, 0.5], [43.0757713, -89.3992943, 0.5], [43.0665323, -89.3896108, 0.5], [43.074799, -89.4003687, 0.5], [43.0759256, -89.3987243, 0.5], [43.0742101, -89.4011866, 0.5], [43.0720369, -89.4041915, 0.5], [43.0679728, -89.396278, 0.5], [43.0722228, -89.4039516, 0.5], [43.0731808, -89.3859834, 0.5], [43.0768604, -89.3974533, 0.5], [43.0745426, -89.4007448, 0.5], [43.0726982, -89.403336, 0.5], [43.0769842, -89.38987, 0.5], [43.0741819, -89.4011864, 0.5], [43.0721404, -89.404085, 0.5], [43.0757725, -89.3993653, 0.5], [43.0766106, -89.3901075, 0.5], [43.0722338, -89.4039733, 0.5], [43.0734163, -89.4024188, 0.5], [43.0665905, -89.3953684, 0.5], [43.0772293, -89.3898823, 0.5], [43.0747061, -89.4002835, 0.5], [43.0772785, -89.3933192, 0.5], [43.0736007, -89.4020626, 0.5], [43.0737554, -89.4020626, 0.5], [43.0748001, -89.4005193, 0.5], [43.0720547, -89.404244, 0.5], [43.0766041, -89.397827, 0.5], [43.0771597, -89.3919018, 0.5], [43.0736793, -89.4021836, 0.5], [43.0772908, -89.3933362, 0.5], [43.0765963, -89.397827, 0.5], [43.0759271, -89.3988168, 0.5], [43.0768972, -89.3972858, 0.5], [43.067823, -89.3963907, 0.5], [43.0679241, -89.3991105, 0.5], [43.0734632, -89.3859121, 0.5], [43.0664532, -89.3915776, 0.5], [43.0773156, -89.3932657, 0.5], [43.0769367, -89.3974515, 0.5], [43.0742105, -89.4013202, 0.5], [43.0768623, -89.3975617, 0.5], [43.0680234, -89.3958809, 0.5], [43.0763668, -89.3860551, 0.5], [43.0739452, -89.385559, 0.5], [43.0728993, -89.3867115, 0.5], [43.0770018, -89.3972322, 0.5], [43.0754854, -89.3855101, 0.5], [43.0722355, -89.4040861, 0.5], [43.0664636, -89.3933303, 0.5], [43.0743452, -89.4011841, 0.5], [43.070794, -89.3866148, 0.5], [43.066656, -89.3954616, 0.5], [43.0766809, -89.3978251, 0.5], [43.0757748, -89.3995045, 0.5], [43.0721428, -89.4042413, 0.5], [43.0692327, -89.4011503, 0.5], [43.0762581, -89.3859207, 0.5], [43.0707829, -89.3865999, 0.5], [43.0664385, -89.3921364, 0.5], [43.0769814, -89.3972835, 0.5], [43.0758416, -89.398818, 0.5], [43.0746791, -89.3850661, 0.5], [43.0665325, -89.3961365, 0.5], [43.0684313, -89.4000419, 0.5], [43.0746852, -89.4007386, 0.5], [43.0742112, -89.4014152, 0.5], [43.0769382, -89.3975602, 0.5], [43.0689116, -89.4007357, 0.5], [43.0678539, -89.3990071, 0.5], [43.066421, -89.3937077, 0.5], [43.0747059, -89.3850668, 0.5], [43.0747439, -89.3850664, 0.5], [43.0773412, -89.3900279, 0.5], [43.072237, -89.4041862, 0.5], [43.0773379, -89.3897357, 0.5], [43.0759355, -89.3993625, 0.5], [43.0703312, -89.386405, 0.5], [43.0684006, -89.3979766, 0.5], [43.0665266, -89.393406, 0.5], [43.0769988, -89.3973754, 0.5], [43.0759372, -89.3993784, 0.5], [43.0759304, -89.3990126, 0.5], [43.0749602, -89.4005153, 0.5], [43.0745499, -89.401014, 0.5], [43.0677453, -89.3965661, 0.5], [43.0722316, -89.4042385, 0.5], [43.0769392, -89.3976363, 0.5], [43.0773349, -89.3879556, 0.5], [43.0677582, -89.399085, 0.5], [43.0738306, -89.3864127, 0.5], [43.0757305, -89.3996094, 0.5], [43.0664646, -89.3962356, 0.5], [43.0678042, -89.398925, 0.5], [43.0677758, -89.3990304, 0.5], [43.0741203, -89.4014174, 0.5], [43.0664569, -89.3960374, 0.5], [43.0683471, -89.3980182, 0.5], [43.0759932, -89.3993769, 0.5], [43.0677119, -89.3993279, 0.5], [43.0702797, -89.3863315, 0.5], [43.076012, -89.3993749, 0.5], [43.0743259, -89.4014136, 0.5], [43.0718533, -89.4044077, 0.5], [43.0740576, -89.3852045, 0.5], [43.0745501, -89.4011114, 0.5], [43.0753501, -89.3852045, 0.5], [43.0677341, -89.399036, 0.5], [43.0751085, -89.4005122, 0.5], [43.068796, -89.4007398, 0.5], [43.074511, -89.4011806, 0.5], [43.0715481, -89.4040095, 0.5], [43.067628, -89.3967231, 0.5], [43.0687272, -89.3977913, 0.5], [43.0683292, -89.3979544, 0.5], [43.0759334, -89.399159, 0.5], [43.0753694, -89.3851749, 0.5], [43.0677598, -89.3988575, 0.5], [43.0714753, -89.3862414, 0.5], [43.06922, -89.3862157, 0.5], [43.0774505, -89.3898633, 0.5], [43.0688379, -89.3864232, 0.5], [43.0662988, -89.3935608, 0.5], [43.0742126, -89.4016588, 0.5], [43.0663758, -89.3950586, 0.5], [43.0716922, -89.4041907, 0.5], [43.0760441, -89.3990406, 0.5], [43.0662653, -89.3892616, 0.5], [43.0715497, -89.4040873, 0.5], [43.0717634, -89.3861375, 0.5], [43.0663668, -89.3956823, 0.5], [43.0672545, -89.3964078, 0.5], [43.0772944, -89.3862095, 0.5], [43.0774557, -89.3895663, 0.5], [43.0691982, -89.3861862, 0.5], [43.0687224, -89.4007424, 0.5], [43.0749644, -89.4007347, 0.5], [43.071445, -89.3862017, 0.5], [43.0775233, -89.393632, 0.5], [43.0757322, -89.3997802, 0.5], [43.0774457, -89.3881026, 0.5], [43.0749766, -89.4007344, 0.5], [43.0749499, -89.4007353, 0.5], [43.0709678, -89.3863567, 0.5], [43.0737713, -89.4024161, 0.5], [43.0742556, -89.4016552, 0.5], [43.0760752, -89.385694, 0.5], [43.0720619, -89.4047101, 0.5], [43.0760098, -89.3991575, 0.5], [43.0775244, -89.3934151, 0.5], [43.0704688, -89.3862145, 0.5], [43.0688584, -89.4004542, 0.5], [43.0761278, -89.3993745, 0.5], [43.0759409, -89.3996502, 0.5], [43.068473, -89.4003716, 0.5], [43.0761383, -89.399374, 0.5], [43.0704802, -89.3862291, 0.5], [43.0756897, -89.3852162, 0.5], [43.0770248, -89.3936869, 0.5], [43.0739682, -89.3850816, 0.5], [43.0688777, -89.4004497, 0.5], [43.0663537, -89.3963997, 0.5], [43.0686873, -89.3976482, 0.5], [43.0760961, -89.3856636, 0.5], [43.0744659, -89.4014073, 0.5], [43.0765899, -89.3857376, 0.5], [43.0734242, -89.402952, 0.5], [43.066733, -89.3963801, 0.5], [43.0775022, -89.3896304, 0.5], [43.0775593, -89.3935826, 0.5], [43.0737089, -89.3852501, 0.5], [43.0770494, -89.3937154, 0.5], [43.0684116, -89.3982309, 0.5], [43.075733, -89.3998505, 0.5], [43.0704991, -89.3866278, 0.5], [43.0761255, -89.3990175, 0.5], [43.077353, -89.3862843, 0.5], [43.0759418, -89.3997006, 0.5], [43.0775504, -89.3934753, 0.5], [43.0747886, -89.4010808, 0.5], [43.0754558, -89.3850489, 0.5], [43.077565, -89.3937062, 0.5], [43.0743133, -89.4016418, 0.5], [43.0663351, -89.3891732, 0.5], [43.0684779, -89.4004314, 0.5], [43.0773915, -89.3894778, 0.5], [43.0762883, -89.3987721, 0.5], [43.0767684, -89.3940582, 0.5], [43.0757061, -89.399851, 0.5], [43.0687385, -89.4008667, 0.5], [43.068419, -89.4003686, 0.5], [43.0769886, -89.3937393, 0.5], [43.0691289, -89.3860903, 0.5], [43.067774, -89.3986632, 0.5], [43.070415, -89.3861429, 0.5], [43.0757827, -89.3999639, 0.5], [43.066219, -89.3939952, 0.5], [43.0766264, -89.3857858, 0.5], [43.076754, -89.394079, 0.5], [43.0687784, -89.4004757, 0.5], [43.0675468, -89.3990295, 0.5], [43.076014, -89.3857871, 0.5], [43.0747863, -89.4011276, 0.5], [43.0767916, -89.3940886, 0.5], [43.0770067, -89.3937617, 0.5], [43.0681363, -89.398138, 0.5], [43.0717766, -89.4046591, 0.5], [43.0720642, -89.4048522, 0.5], [43.0749816, -89.4008877, 0.5], [43.0710864, -89.4039759, 0.5], [43.0765378, -89.3856698, 0.5], [43.0775161, -89.3935265, 0.5], [43.0727042, -89.4039817, 0.5], [43.0684821, -89.4004958, 0.5], [43.0749486, -89.4008906, 0.5], [43.0734997, -89.402952, 0.5], [43.0662595, -89.3955545, 0.5], [43.0705462, -89.3861073, 0.5], [43.0745342, -89.401431, 0.5], [43.0757835, -89.4000135, 0.5], [43.0765084, -89.3855592, 0.5], [43.0761271, -89.3991574, 0.5], [43.0738809, -89.4024869, 0.5], [43.0716536, -89.3859889, 0.5], [43.0710869, -89.4040019, 0.5], [43.0686996, -89.4005477, 0.5], [43.0718834, -89.3859838, 0.5], [43.0762138, -89.3989857, 0.5], [43.0734264, -89.4030941, 0.5], [43.0747396, -89.401125, 0.5], [43.0774122, -89.3860453, 0.5], [43.0674285, -89.3968525, 0.5], [43.0734986, -89.4029028, 0.5], [43.0774116, -89.3937856, 0.5], [43.0681167, -89.3980742, 0.5], [43.0776442, -89.3937131, 0.5], [43.0693289, -89.3860274, 0.5], [43.0738274, -89.4026128, 0.5], [43.0757351, -89.4000139, 0.5], [43.0735008, -89.4030232, 0.5], [43.0735631, -89.3854598, 0.5], [43.0743325, -89.38488, 0.5], [43.0694075, -89.4019472, 0.5], [43.0764661, -89.3855044, 0.5], [43.0673288, -89.3966814, 0.5], [43.0739529, -89.4024084, 0.5], [43.072003, -89.4047842, 0.5], [43.0775631, -89.3876155, 0.5], [43.0710883, -89.4040869, 0.5], [43.068055, -89.3981837, 0.5], [43.072706, -89.4040919, 0.5], [43.0762634, -89.398967, 0.5], [43.0704918, -89.3860358, 0.5], [43.0662473, -89.3954506, 0.5], [43.0687928, -89.401158, 0.5], [43.0750773, -89.3848611, 0.5], [43.0757036, -89.4000149, 0.5], [43.0662435, -89.3965647, 0.5], [43.0748028, -89.4012651, 0.5], [43.076566, -89.3856315, 0.5], [43.072767, -89.3854379, 0.5], [43.0761294, -89.3996384, 0.5], [43.0743057, -89.38485, 0.5], [43.0774677, -89.3862707, 0.5], [43.07541, -89.4005049, 0.5], [43.0760193, -89.3988952, 0.5], [43.0684902, -89.4007464, 0.5], [43.073502, -89.4030939, 0.5], [43.0675445, -89.3991989, 0.5], [43.0706176, -89.3860085, 0.5], [43.0774665, -89.3861241, 0.5], [43.0754096, -89.4004811, 0.5], [43.0760376, -89.3998035, 0.5], [43.0765822, -89.3854528, 0.5], [43.0751009, -89.3848277, 0.5], [43.0681896, -89.3982926, 0.5], [43.0762351, -89.3991542, 0.5], [43.0776239, -89.3938874, 0.5], [43.0660789, -89.3895332, 0.5], [43.0763087, -89.3989504, 0.5], [43.0661025, -89.3938385, 0.5], [43.0660695, -89.3903644, 0.5], [43.0735026, -89.4031344, 0.5], [43.0662041, -89.3966084, 0.5], [43.0773393, -89.3859396, 0.5], [43.0765641, -89.3854282, 0.5], [43.0738995, -89.402699, 0.5], [43.0776617, -89.3895644, 0.5], [43.0693303, -89.4019513, 0.5], [43.073592, -89.4030221, 0.5], [43.0709288, -89.4039703, 0.5], [43.0747403, -89.4012653, 0.5], [43.0741176, -89.4019475, 0.5], [43.076947, -89.3982095, 0.5], [43.0667476, -89.3966125, 0.5], [43.077619, -89.3876897, 0.5], [43.0757334, -89.4000708, 0.5], [43.0710886, -89.4041944, 0.5], [43.0704368, -89.3859542, 0.5], [43.0766111, -89.3854111, 0.5], [43.0742563, -89.3847841, 0.5], [43.0762824, -89.3991537, 0.5], [43.0712378, -89.4040875, 0.5], [43.0774133, -89.3861993, 0.5], [43.0716975, -89.404797, 0.5], [43.0660482, -89.3895778, 0.5], [43.0727122, -89.3855239, 0.5], [43.0759471, -89.4000179, 0.5], [43.0679622, -89.3982098, 0.5], [43.0717688, -89.3858277, 0.5], [43.0769743, -89.3982097, 0.5], [43.068695, -89.4011616, 0.5], [43.0708947, -89.4039703, 0.5], [43.075146, -89.384763, 0.5], [43.0740624, -89.4024065, 0.5], [43.076593, -89.3853879, 0.5], [43.0705633, -89.3859353, 0.5], [43.0661077, -89.3904153, 0.5], [43.0667707, -89.39658, 0.5], [43.071527, -89.3858253, 0.5], [43.0760391, -89.3999024, 0.5], [43.0761126, -89.3998022, 0.5], [43.0684919, -89.4008702, 0.5], [43.0676339, -89.3991976, 0.5], [43.0757064, -89.3998755, 0.5], [43.0766403, -89.3855309, 0.5], [43.066108, -89.3953901, 0.5], [43.0661633, -89.3887616, 0.5], [43.0686801, -89.3977353, 0.5], [43.06811, -89.3983368, 0.5], [43.0660542, -89.3942299, 0.5], [43.0766347, -89.3987322, 0.5], [43.0742194, -89.3847359, 0.5], [43.0740935, -89.4024081, 0.5], [43.0736726, -89.3856152, 0.5], [43.0776775, -89.387769, 0.5], [43.0768762, -89.3982249, 0.5], [43.0776024, -89.3894873, 0.5], [43.0679414, -89.3981287, 0.5], [43.066175, -89.3887274, 0.5], [43.0775553, -89.3858533, 0.5], [43.0681292, -89.3983698, 0.5], [43.0775587, -89.3858489, 0.5], [43.0751857, -89.3847111, 0.5], [43.0704967, -89.386029, 0.5], [43.0766714, -89.3854887, 0.5], [43.0667433, -89.3967332, 0.5], [43.0661649, -89.3896402, 0.5], [43.0712549, -89.4041906, 0.5], [43.0692443, -89.4019844, 0.5], [43.0763691, -89.3991517, 0.5], [43.0741896, -89.3846892, 0.5], [43.075949, -89.4001346, 0.5], [43.0777456, -89.3894488, 0.5], [43.0775893, -89.3864287, 0.5], [43.0761135, -89.3999013, 0.5], [43.0741423, -89.4024144, 0.5], [43.0752047, -89.3846845, 0.5], [43.0709014, -89.4040841, 0.5], [43.0760407, -89.4000153, 0.5], [43.0714695, -89.3859066, 0.5], [43.0778097, -89.3938766, 0.5], [43.067401, -89.396937, 0.5], [43.0668742, -89.3966308, 0.5], [43.0768322, -89.3853928, 0.5], [43.0748319, -89.4015289, 0.5], [43.0668665, -89.3966363, 0.5], [43.0660717, -89.3960971, 0.5], [43.0675413, -89.3986168, 0.5], [43.076645, -89.3988277, 0.5], [43.0768213, -89.3982604, 0.5], [43.0660042, -89.3941562, 0.5], [43.0764119, -89.3991514, 0.5], [43.0668592, -89.3966544, 0.5], [43.0674134, -89.3993324, 0.5], [43.0678078, -89.3982005, 0.5], [43.0666321, -89.3967673, 0.5], [43.0720687, -89.4052804, 0.5], [43.0659281, -89.3888476, 0.5], [43.077505, -89.3878525, 0.5], [43.0733722, -89.3852096, 0.5], [43.0738374, -89.4029974, 0.5], [43.0705541, -89.3857847, 0.5], [43.0660653, -89.3968073, 0.5], [43.0765937, -89.3988462, 0.5], [43.0693306, -89.4019856, 0.5], [43.0767868, -89.3853314, 0.5], [43.0738267, -89.4030044, 0.5], [43.0766994, -89.398591, 0.5], [43.0746914, -89.3841674, 0.5], [43.068118, -89.3972882, 0.5], [43.0776833, -89.3893718, 0.5], [43.0708994, -89.4042259, 0.5], [43.0778128, -89.3897611, 0.5], [43.0678134, -89.3981198, 0.5], [43.0707227, -89.4039671, 0.5], [43.0760423, -89.4001327, 0.5], [43.0666856, -89.3968628, 0.5], [43.0660398, -89.3886557, 0.5], [43.0777956, -89.3890774, 0.5], [43.0659907, -89.3952403, 0.5], [43.0757917, -89.4004958, 0.5], [43.0756797, -89.4004985, 0.5], [43.0765458, -89.3988638, 0.5], [43.0667961, -89.3965529, 0.5], [43.0719996, -89.4052779, 0.5], [43.0776653, -89.3859905, 0.5], [43.0756793, -89.4004814, 0.5], [43.0723988, -89.3852689, 0.5], [43.0773429, -89.3941448, 0.5], [43.0660013, -89.396206, 0.5], [43.0776732, -89.3859793, 0.5], [43.077441, -89.3857016, 0.5], [43.0760787, -89.4001322, 0.5], [43.0767596, -89.3983652, 0.5], [43.0776728, -89.3856987, 0.5], [43.0690993, -89.4019832, 0.5], [43.0679507, -89.397192, 0.5], [43.0662718, -89.3894877, 0.5], [43.0765156, -89.3991466, 0.5], [43.0747126, -89.4015588, 0.5], [43.0733678, -89.3847994, 0.5], [43.0697486, -89.4019312, 0.5], [43.0706155, -89.385862, 0.5], [43.0719661, -89.4052767, 0.5], [43.0778728, -89.3907271, 0.5], [43.0778452, -89.3891407, 0.5], [43.0769124, -89.39858, 0.5], [43.0767836, -89.3987774, 0.5], [43.0708426, -89.385697, 0.5], [43.0658496, -89.3900903, 0.5], [43.0658974, -89.3944355, 0.5], [43.0731987, -89.4039709, 0.5], [43.0778286, -89.3875571, 0.5], [43.0713447, -89.3855897, 0.5], [43.0742367, -89.4026144, 0.5], [43.069413, -89.4024563, 0.5], [43.0744538, -89.3845072, 0.5], [43.0778193, -89.3872521, 0.5], [43.0756803, -89.4006054, 0.5], [43.0725051, -89.3851122, 0.5], [43.0777227, -89.3866056, 0.5], [43.0767982, -89.3985036, 0.5], [43.0732167, -89.403985, 0.5], [43.0658569, -89.3925498, 0.5], [43.0748582, -89.4017639, 0.5], [43.0761426, -89.400131, 0.5], [43.0662239, -89.3944738, 0.5], [43.066568, -89.3969534, 0.5], [43.077872, -89.3886457, 0.5], [43.0658942, -89.3955525, 0.5], [43.0675387, -89.3983637, 0.5], [43.0774977, -89.3856219, 0.5], [43.0766615, -89.3982623, 0.5], [43.0713179, -89.385555, 0.5], [43.0765934, -89.3991446, 0.5], [43.0732409, -89.4039971, 0.5], [43.0768593, -89.398581, 0.5], [43.0659838, -89.3958565, 0.5], [43.0779078, -89.3896494, 0.5], [43.0778689, -89.3880175, 0.5], [43.0658586, -89.3941949, 0.5], [43.0669281, -89.3968936, 0.5], [43.0694139, -89.4025197, 0.5], [43.0718922, -89.405274, 0.5], [43.0776991, -89.3889546, 0.5], [43.0705871, -89.4039657, 0.5], [43.0673348, -89.3986212, 0.5], [43.0674774, -89.3972151, 0.5], [43.0719993, -89.4054319, 0.5], [43.0696444, -89.385594, 0.5], [43.0658503, -89.3943706, 0.5], [43.0719506, -89.4051665, 0.5], [43.0678198, -89.3979196, 0.5], [43.066473, -89.3969472, 0.5], [43.0743816, -89.4024098, 0.5], [43.0707858, -89.3856228, 0.5], [43.0779353, -89.390653, 0.5], [43.0701691, -89.3856598, 0.5], [43.0743097, -89.4026003, 0.5], [43.0705876, -89.4038518, 0.5], [43.0778741, -89.3873255, 0.5], [43.0757959, -89.4007163, 0.5], [43.077349, -89.3858314, 0.5], [43.075955, -89.4004929, 0.5], [43.0658068, -89.3899294, 0.5], [43.0766435, -89.3991436, 0.5], [43.0774486, -89.3942693, 0.5], [43.0662363, -89.3963464, 0.5], [43.0659039, -89.3963442, 0.5], [43.0732024, -89.4040889, 0.5], [43.0692497, -89.4023709, 0.5], [43.0770138, -89.3851343, 0.5], [43.0777784, -89.3858299, 0.5], [43.0722839, -89.3851206, 0.5], [43.0659407, -89.3959196, 0.5], [43.0758194, -89.4007154, 0.5], [43.0778916, -89.3873005, 0.5], [43.075971, -89.4005168, 0.5], [43.0766439, -89.3991724, 0.5], [43.0734668, -89.3846535, 0.5], [43.0720682, -89.4056106, 0.5], [43.0713722, -89.385481, 0.5], [43.0705878, -89.403806, 0.5], [43.0766726, -89.3991425, 0.5], [43.0695954, -89.385532, 0.5], [43.0778035, -89.3864896, 0.5], [43.0733228, -89.4039855, 0.5], [43.0659178, -89.3942752, 0.5], [43.0719348, -89.4054722, 0.5], [43.0705866, -89.4040774, 0.5], [43.0657814, -89.3934182, 0.5], [43.0658813, -89.3884475, 0.5], [43.0709506, -89.3858448, 0.5], [43.0779875, -89.3905645, 0.5], [43.0660554, -89.3957573, 0.5], [43.0779893, -89.3908712, 0.5], [43.0693453, -89.3999886, 0.5], [43.0769065, -89.3849845, 0.5], [43.0682872, -89.4011717, 0.5], [43.0778091, -89.3855104, 0.5], [43.0732358, -89.384625, 0.5], [43.0658273, -89.3950206, 0.5], [43.0685351, -89.3989676, 0.5], [43.0662445, -89.3970588, 0.5], [43.0671162, -89.399323, 0.5], [43.0692525, -89.4024836, 0.5], [43.0732266, -89.3846384, 0.5], [43.0723948, -89.3849571, 0.5], [43.0706525, -89.4041916, 0.5], [43.0779489, -89.3873861, 0.5], [43.0732049, -89.4041973, 0.5], [43.0779644, -89.3881457, 0.5], [43.0776936, -89.3870832, 0.5], [43.0706356, -89.4041907, 0.5], [43.0760465, -89.4005251, 0.5], [43.0758211, -89.4008242, 0.5], [43.0779836, -89.3888069, 0.5], [43.0779825, -89.3884776, 0.5], [43.0720681, -89.4057255, 0.5], [43.0766784, -89.3990343, 0.5], [43.0733242, -89.4040855, 0.5], [43.0759146, -89.4007127, 0.5], [43.0721646, -89.4056108, 0.5], [43.0691423, -89.4023695, 0.5], [43.0696213, -89.4024544, 0.5], [43.0777612, -89.3881878, 0.5], [43.0682273, -89.4011722, 0.5], [43.0658331, -89.3933418, 0.5], [43.0668982, -89.3961684, 0.5], [43.0720975, -89.3853598, 0.5], [43.0704882, -89.4038065, 0.5], [43.0778571, -89.385573, 0.5], [43.0675157, -89.3974348, 0.5], [43.0780435, -89.3907938, 0.5], [43.0758544, -89.4008229, 0.5], [43.0765507, -89.3980672, 0.5], [43.0779897, -89.387843, 0.5], [43.0665067, -89.3972106, 0.5], [43.0658071, -89.3962244, 0.5], [43.0703071, -89.3854753, 0.5], [43.0694178, -89.3999401, 0.5], [43.0743098, -89.4031369, 0.5], [43.0662915, -89.3971306, 0.5], [43.0664246, -89.3971582, 0.5], [43.0673358, -89.3983737, 0.5], [43.0734305, -89.4039861, 0.5], [43.0720828, -89.3853383, 0.5], [43.076791, -89.3991389, 0.5], [43.0697731, -89.3854113, 0.5], [43.0765501, -89.3980415, 0.5], [43.0656954, -89.3927747, 0.5], [43.0692537, -89.4025927, 0.5], [43.0767996, -89.3991382, 0.5], [43.0758799, -89.4008223, 0.5], [43.0657153, -89.3940004, 0.5], [43.0759708, -89.40071, 0.5], [43.0740422, -89.384183, 0.5], [43.0696229, -89.4025127, 0.5], [43.073934, -89.4034284, 0.5], [43.0670067, -89.3971545, 0.5], [43.0771254, -89.3849818, 0.5], [43.0708154, -89.3854263, 0.5], [43.0681794, -89.4011812, 0.5], [43.0769648, -89.3989445, 0.5], [43.0664256, -89.3972145, 0.5], [43.0715667, -89.4052925, 0.5], [43.0660926, -89.3947099, 0.5], [43.0691429, -89.4024837, 0.5], [43.0768006, -89.3991767, 0.5], [43.075344, -89.3841512, 0.5], [43.0711283, -89.3855602, 0.5], [43.0657484, -89.3962078, 0.5], [43.0759161, -89.4008214, 0.5], [43.076802, -89.3991932, 0.5], [43.0721698, -89.405726, 0.5], [43.072068, -89.40585, 0.5], [43.0733284, -89.4042054, 0.5], [43.0758556, -89.4009165, 0.5], [43.0743711, -89.403127, 0.5], [43.078098, -89.3906972, 0.5], [43.0776891, -89.3889053, 0.5], [43.072256, -89.405611, 0.5], [43.0721492, -89.3854448, 0.5], [43.0706498, -89.4043678, 0.5], [43.068226, -89.4010531, 0.5], [43.0731307, -89.3844844, 0.5], [43.0733361, -89.3844776, 0.5], [43.0720739, -89.4058623, 0.5], [43.0656513, -89.3928324, 0.5], [43.0764693, -89.3980685, 0.5], [43.0711259, -89.3853049, 0.5], [43.0770055, -89.3848249, 0.5], [43.0733689, -89.3843071, 0.5], [43.0768579, -89.3991373, 0.5], [43.0718771, -89.4056193, 0.5], [43.0697233, -89.3853459, 0.5], [43.0779211, -89.3853556, 0.5], [43.0684415, -89.3988168, 0.5], [43.0762517, -89.3843676, 0.5], [43.0767004, -89.3993789, 0.5], [43.0758811, -89.4009159, 0.5], [43.0779275, -89.3856176, 0.5], [43.0780642, -89.3882758, 0.5], [43.0675892, -89.3984959, 0.5], [43.0760187, -89.384253, 0.5], [43.0682897, -89.401411, 0.5], [43.0780995, -89.3889612, 0.5], [43.0656327, -89.3926957, 0.5], [43.0768501, -89.3991903, 0.5], [43.0780972, -89.3878252, 0.5], [43.0694195, -89.4029224, 0.5], [43.0778514, -89.388306, 0.5], [43.0710849, -89.3856106, 0.5], [43.0767627, -89.384795, 0.5], [43.0753243, -89.4016917, 0.5], [43.0698521, -89.3852991, 0.5], [43.0675287, -89.3979197, 0.5], [43.074913, -89.4022245, 0.5], [43.0773839, -89.3853193, 0.5], [43.0669475, -89.3972879, 0.5], [43.0766384, -89.3995076, 0.5], [43.0767512, -89.3848102, 0.5], [43.078165, -89.3910313, 0.5], [43.0683324, -89.4014102, 0.5], [43.0705039, -89.4043672, 0.5], [43.0768773, -89.3990519, 0.5], [43.0722558, -89.4057254, 0.5], [43.0781522, -89.3903441, 0.5], [43.0779679, -89.3854166, 0.5], [43.073316, -89.3842361, 0.5], [43.0769501, -89.3847522, 0.5], [43.06774, -89.4007605, 0.5], [43.076722, -89.399214, 0.5], [43.0718776, -89.4057247, 0.5], [43.0656417, -89.3952392, 0.5], [43.0740642, -89.4034203, 0.5], [43.0766873, -89.3991765, 0.5], [43.0657281, -89.3972903, 0.5], [43.0778748, -89.385548, 0.5], [43.072174, -89.4058657, 0.5], [43.0753301, -89.401742, 0.5], [43.0767331, -89.384756, 0.5], [43.0769451, -89.3991357, 0.5], [43.0703262, -89.4040755, 0.5], [43.0675282, -89.3978627, 0.5], [43.0767784, -89.3989401, 0.5], [43.0743867, -89.4032716, 0.5], [43.0734409, -89.4042088, 0.5], [43.0734385, -89.3842095, 0.5], [43.0656881, -89.3966555, 0.5], [43.0767024, -89.3995068, 0.5], [43.0767213, -89.3847734, 0.5], [43.0744904, -89.4031471, 0.5], [43.0781926, -89.390988, 0.5], [43.0761289, -89.4007249, 0.5], [43.0656615, -89.3952114, 0.5], [43.0768055, -89.3847345, 0.5], [43.0666147, -89.3974179, 0.5], [43.0760822, -89.3841649, 0.5], [43.0718453, -89.4057246, 0.5], [43.0718764, -89.4054694, 0.5], [43.0655899, -89.3937014, 0.5], [43.0699117, -89.3859323, 0.5], [43.078008, -89.3864251, 0.5], [43.0733165, -89.3841781, 0.5], [43.0759769, -89.3841395, 0.5], [43.0748478, -89.4022252, 0.5], [43.0698015, -89.3852321, 0.5], [43.0669703, -89.3973645, 0.5], [43.0691374, -89.4020695, 0.5], [43.0656339, -89.3959566, 0.5], [43.0693717, -89.4003407, 0.5], [43.0696273, -89.4027624, 0.5], [43.073031, -89.3843544, 0.5], [43.0773303, -89.3854033, 0.5], [43.0763376, -89.3842381, 0.5], [43.0772511, -89.3847992, 0.5], [43.0782011, -89.3904138, 0.5], [43.0760801, -89.3841196, 0.5], [43.0698578, -89.4024523, 0.5], [43.0660337, -89.3972657, 0.5], [43.076774, -89.3846957, 0.5], [43.0760847, -89.4008239, 0.5], [43.0655919, -89.3953093, 0.5], [43.0780263, -89.3854769, 0.5], [43.0683075, -89.3964215, 0.5], [43.0682927, -89.4015926, 0.5], [43.071233, -89.385146, 0.5], [43.0722557, -89.4058446, 0.5], [43.076758, -89.3995061, 0.5], [43.073659, -89.4039793, 0.5], [43.0715147, -89.4048749, 0.5], [43.0768908, -89.3848394, 0.5], [43.0722517, -89.4058579, 0.5], [43.0710042, -89.3851493, 0.5], [43.0670906, -89.3974347, 0.5], [43.0664304, -89.3974924, 0.5], [43.0741387, -89.4034861, 0.5], [43.0721689, -89.38467, 0.5], [43.0703265, -89.4041907, 0.5], [43.0755554, -89.4009386, 0.5], [43.077951, -89.3884364, 0.5], [43.0780791, -89.3902371, 0.5], [43.0698587, -89.4025049, 0.5], [43.0765228, -89.3982503, 0.5], [43.0782195, -89.3891126, 0.5], [43.0780442, -89.3851767, 0.5], [43.0766406, -89.3996801, 0.5], [43.0780579, -89.3863535, 0.5], [43.0669346, -89.3974465, 0.5], [43.0733683, -89.3841065, 0.5], [43.0749351, -89.4024108, 0.5], [43.0683331, -89.4015909, 0.5], [43.0718448, -89.4058399, 0.5], [43.0776236, -89.3902473, 0.5], [43.073804, -89.4038275, 0.5], [43.0693921, -89.4004327, 0.5], [43.0657567, -89.396754, 0.5], [43.0772049, -89.3847352, 0.5], [43.0701317, -89.4039611, 0.5], [43.0760812, -89.4009028, 0.5], [43.0770401, -89.3846198, 0.5], [43.0763728, -89.4005194, 0.5], [43.0760148, -89.3840344, 0.5], [43.0694228, -89.4031602, 0.5], [43.074248, -89.3835841, 0.5], [43.0774909, -89.3851495, 0.5], [43.0773088, -89.3848792, 0.5], [43.078246, -89.3891462, 0.5], [43.0763368, -89.3841211, 0.5], [43.0782167, -89.3884745, 0.5], [43.0751289, -89.3835566, 0.5], [43.0688003, -89.4023662, 0.5], [43.0779741, -89.3854079, 0.5], [43.076208, -89.4008384, 0.5], [43.0688153, -89.4023681, 0.5], [43.07663, -89.3846201, 0.5], [43.0655332, -89.3953925, 0.5], [43.0658544, -89.3974094, 0.5], [43.077436, -89.3923279, 0.5], [43.0768406, -89.399505, 0.5], [43.0703269, -89.4043669, 0.5], [43.0697385, -89.4027607, 0.5], [43.0746802, -89.3832848, 0.5], [43.0729307, -89.3843117, 0.5], [43.0696301, -89.4029185, 0.5], [43.0721151, -89.384747, 0.5], [43.0780929, -89.3852402, 0.5], [43.0683686, -89.3963127, 0.5], [43.0777401, -89.3851196, 0.5], [43.0660736, -89.3974117, 0.5], [43.0782085, -89.3867031, 0.5], [43.0661838, -89.3974939, 0.5], [43.0701334, -89.4038075, 0.5], [43.0769378, -89.3993852, 0.5], [43.0675466, -89.4007474, 0.5], [43.0729326, -89.3844898, 0.5], [43.0746201, -89.4032858, 0.5], [43.0694234, -89.4032469, 0.5], [43.0742902, -89.3835228, 0.5], [43.0737515, -89.4037467, 0.5], [43.0750891, -89.383504, 0.5], [43.0742039, -89.3836509, 0.5], [43.073645, -89.4038126, 0.5], [43.0701304, -89.4040759, 0.5], [43.0766413, -89.3998152, 0.5], [43.0762094, -89.4009221, 0.5], [43.078325, -89.3911604, 0.5], [43.0700252, -89.3855284, 0.5], [43.0782655, -89.3885377, 0.5], [43.0751781, -89.3836185, 0.5], [43.0764922, -89.3842347, 0.5], [43.0737907, -89.4039842, 0.5], [43.0763398, -89.3840247, 0.5], [43.0700303, -89.3856337, 0.5], [43.0675226, -89.4007532, 0.5], [43.0654706, -89.3947353, 0.5], [43.0769643, -89.3993789, 0.5], [43.0688103, -89.402476, 0.5], [43.074312, -89.3834932, 0.5], [43.0694241, -89.4032901, 0.5], [43.0736292, -89.4041778, 0.5], [43.068713, -89.4023659, 0.5], [43.0741834, -89.3836868, 0.5], [43.0753659, -89.4020522, 0.5], [43.0738156, -89.4039897, 0.5], [43.0765106, -89.3996839, 0.5], [43.0763781, -89.4006717, 0.5], [43.0711183, -89.3849847, 0.5], [43.0763347, -89.3839827, 0.5], [43.0750537, -89.3834652, 0.5], [43.0763383, -89.4007064, 0.5], [43.0700434, -89.4024507, 0.5], [43.0752042, -89.3836621, 0.5], [43.0767234, -89.3998136, 0.5], [43.0718461, -89.4060301, 0.5], [43.0767593, -89.3997464, 0.5], [43.0782628, -89.3867706, 0.5], [43.0674824, -89.4007513, 0.5], [43.0782861, -89.3875615, 0.5], [43.069999, -89.4039597, 0.5], [43.0655166, -89.3964267, 0.5], [43.0669249, -89.3983704, 0.5], [43.0781142, -89.3892694, 0.5], [43.0781565, -89.3852914, 0.5], [43.0682314, -89.3961865, 0.5], [43.0730424, -89.3840817, 0.5], [43.0705457, -89.3853135, 0.5], [43.068673, -89.4023657, 0.5], [43.069346, -89.403248, 0.5], [43.07282, -89.3843136, 0.5], [43.0697415, -89.4029164, 0.5], [43.0765574, -89.3842377, 0.5], [43.0783349, -89.3889355, 0.5], [43.0675656, -89.4006283, 0.5], [43.0654359, -89.39511, 0.5], [43.0783355, -89.3886226, 0.5], [43.0731218, -89.3839679, 0.5], [43.0698652, -89.4027588, 0.5], [43.0735943, -89.4042351, 0.5], [43.0761921, -89.3841179, 0.5], [43.0755909, -89.4019031, 0.5], [43.0700428, -89.4040761, 0.5], [43.0764897, -89.3841167, 0.5], [43.0765762, -89.384237, 0.5], [43.0700579, -89.4024982, 0.5], [43.0755616, -89.4014237, 0.5], [43.0688087, -89.4025876, 0.5], [43.0764444, -89.3996854, 0.5], [43.0761731, -89.3982337, 0.5], [43.0655333, -89.3948181, 0.5], [43.0677519, -89.4012125, 0.5], [43.0687215, -89.402477, 0.5], [43.0655491, -89.39637, 0.5], [43.0654822, -89.3964815, 0.5], [43.0654031, -89.3948294, 0.5], [43.0783632, -89.388972, 0.5], [43.0762454, -89.3838655, 0.5], [43.0677406, -89.4012018, 0.5], [43.0655061, -89.3976002, 0.5], [43.0664279, -89.3978116, 0.5], [43.076518, -89.3843807, 0.5], [43.0763253, -89.40092, 0.5], [43.0783253, -89.3868554, 0.5], [43.0654704, -89.3969604, 0.5], [43.0781031, -89.3852258, 0.5], [43.0701542, -89.4043666, 0.5], [43.076512, -89.3998167, 0.5], [43.0784224, -89.3913582, 0.5], [43.0766422, -89.3999965, 0.5], [43.0780113, -89.3913965, 0.5], [43.0763226, -89.4008354, 0.5], [43.0653787, -89.3946178, 0.5], [43.0783185, -89.3865427, 0.5], [43.073617, -89.4043095, 0.5], [43.0736634, -89.4043141, 0.5], [43.0674756, -89.400627, 0.5], [43.0700697, -89.4041878, 0.5], [43.0674166, -89.4005253, 0.5], [43.0698989, -89.4039734, 0.5], [43.0764171, -89.3996489, 0.5], [43.0686711, -89.4022495, 0.5], [43.0653842, -89.3950371, 0.5], [43.0764857, -89.3840228, 0.5], [43.0774616, -89.3845003, 0.5], [43.0690658, -89.4004178, 0.5], [43.0726968, -89.4056426, 0.5], [43.0711127, -89.4056079, 0.5], [43.0663086, -89.392136, 0.5], [43.0784483, -89.3913209, 0.5], [43.0781532, -89.388701, 0.5], [43.0702588, -89.4031289, 0.5], [43.0765731, -89.3841156, 0.5], [43.0735721, -89.4043543, 0.5], [43.0700131, -89.4041869, 0.5], [43.0768511, -89.3998089, 0.5], [43.0687289, -89.4025848, 0.5], [43.0721024, -89.4065011, 0.5], [43.0734458, -89.4047181, 0.5], [43.0704569, -89.3854362, 0.5], [43.072928, -89.3841334, 0.5], [43.0654653, -89.3949096, 0.5], [43.0698692, -89.4029135, 0.5], [43.0728166, -89.3841378, 0.5], [43.0765761, -89.3999972, 0.5], [43.0766493, -89.4005134, 0.5], [43.0767156, -89.3999956, 0.5], [43.0765396, -89.38402, 0.5], [43.0723594, -89.384333, 0.5], [43.0669234, -89.3978626, 0.5], [43.0694283, -89.403546, 0.5], [43.0784798, -89.3914321, 0.5], [43.0719548, -89.38435, 0.5], [43.078374, -89.3866116, 0.5], [43.0729293, -89.3839337, 0.5], [43.0726959, -89.4057287, 0.5], [43.0764405, -89.3848952, 0.5], [43.0774115, -89.3844357, 0.5], [43.0682988, -89.4020847, 0.5], [43.0704275, -89.3851521, 0.5], [43.0753949, -89.402323, 0.5], [43.0775145, -89.3844211, 0.5], [43.07631, -89.4010824, 0.5], [43.0765826, -89.4006669, 0.5], [43.0765716, -89.3840184, 0.5], [43.0784996, -89.3910199, 0.5], [43.0780392, -89.3894538, 0.5], [43.0700198, -89.4021765, 0.5], [43.0669222, -89.3979138, 0.5], [43.0785054, -89.3913952, 0.5], [43.0711133, -89.4057212, 0.5], [43.07575, -89.4018727, 0.5], [43.0662356, -89.3978161, 0.5], [43.0697432, -89.4031771, 0.5], [43.066605, -89.3985381, 0.5], [43.0702786, -89.4030221, 0.5], [43.0777141, -89.3868468, 0.5], [43.0782969, -89.3850913, 0.5], [43.0765137, -89.399998, 0.5], [43.072187, -89.4065016, 0.5], [43.0652934, -89.3946756, 0.5], [43.0717345, -89.3844181, 0.5], [43.0653713, -89.3968256, 0.5], [43.0782992, -89.3848148, 0.5], [43.0765779, -89.4000924, 0.5], [43.068341, -89.402083, 0.5], [43.0720087, -89.4064998, 0.5], [43.0767159, -89.4000918, 0.5], [43.0735997, -89.4044893, 0.5], [43.0766232, -89.4006632, 0.5], [43.0717464, -89.3844111, 0.5], [43.0723586, -89.3842331, 0.5], [43.0762662, -89.401084, 0.5], [43.0675721, -89.401216, 0.5], [43.0653855, -89.3977645, 0.5], [43.0653022, -89.3955553, 0.5], [43.06935, -89.4035467, 0.5], [43.0784389, -89.3866922, 0.5], [43.0757541, -89.4014238, 0.5], [43.0765811, -89.4005943, 0.5], [43.0697484, -89.4032378, 0.5], [43.0769978, -89.3998049, 0.5], [43.0774657, -89.3843551, 0.5], [43.0784633, -89.3870204, 0.5], [43.0766508, -89.4006604, 0.5], [43.0768051, -89.4000338, 0.5], [43.0665423, -89.3985388, 0.5], [43.0765849, -89.4007686, 0.5], [43.0675481, -89.4011867, 0.5], [43.0736297, -89.404534, 0.5], [43.067534, -89.4011809, 0.5], [43.0762141, -89.4013618, 0.5], [43.0757519, -89.4019793, 0.5], [43.0709505, -89.4056089, 0.5], [43.0697489, -89.4032856, 0.5], [43.0782461, -89.385024, 0.5], [43.0749997, -89.4029842, 0.5], [43.0766222, -89.4005934, 0.5], [43.0699601, -89.404391, 0.5], [43.0709463, -89.4055987, 0.5], [43.0774293, -89.3842031, 0.5], [43.0784841, -89.3870483, 0.5], [43.0660647, -89.3921359, 0.5], [43.0738018, -89.4044844, 0.5], [43.078351, -89.3848761, 0.5], [43.0711224, -89.4058446, 0.5], [43.0706733, -89.3847173, 0.5], [43.0783614, -89.3855534, 0.5], [43.0735915, -89.4045724, 0.5], [43.0784992, -89.3880791, 0.5], [43.0653572, -89.3967232, 0.5], [43.0768055, -89.4000897, 0.5], [43.0732202, -89.4052538, 0.5], [43.0769336, -89.4000298, 0.5], [43.0764193, -89.399999, 0.5], [43.0766277, -89.4007679, 0.5], [43.0719613, -89.3841462, 0.5], [43.075343, -89.3831422, 0.5], [43.073939, -89.383299, 0.5], [43.074022, -89.3831643, 0.5], [43.0653102, -89.3956632, 0.5], [43.0698724, -89.4036813, 0.5], [43.0754308, -89.3832574, 0.5], [43.0738724, -89.4044655, 0.5], [43.0739561, -89.4044066, 0.5], [43.0768721, -89.4000311, 0.5], [43.0666039, -89.3983681, 0.5], [43.072264, -89.406538, 0.5], [43.0762141, -89.4014341, 0.5], [43.0700517, -89.4029094, 0.5], [43.0785158, -89.3869515, 0.5], [43.0738613, -89.4044806, 0.5], [43.0669317, -89.3979137, 0.5], [43.0783856, -89.3846951, 0.5], [43.0739675, -89.4044281, 0.5], [43.0736605, -89.4047208, 0.5], [43.07063, -89.3846621, 0.5], [43.069265, -89.4036109, 0.5], [43.0755623, -89.4023109, 0.5], [43.076956, -89.40008, 0.5], [43.0785178, -89.3868023, 0.5], [43.0737949, -89.4045721, 0.5], [43.0785457, -89.3881537, 0.5], [43.0739812, -89.4043828, 0.5], [43.0750256, -89.4031842, 0.5], [43.0709503, -89.4057191, 0.5], [43.0765928, -89.3836198, 0.5], [43.0785389, -89.3869817, 0.5], [43.0782297, -89.3916357, 0.5], [43.0652057, -89.3954372, 0.5], [43.0705539, -89.3849735, 0.5], [43.0696397, -89.403964, 0.5], [43.0701664, -89.4028702, 0.5], [43.0665487, -89.3981145, 0.5], [43.0783904, -89.3856297, 0.5], [43.0774294, -89.3840949, 0.5], [43.0696379, -89.4035433, 0.5], [43.0706148, -89.3846835, 0.5], [43.0762124, -89.401496, 0.5], [43.0764236, -89.3999424, 0.5], [43.0786358, -89.3915649, 0.5], [43.072315, -89.4065381, 0.5], [43.0652638, -89.3972583, 0.5], [43.0767194, -89.4007631, 0.5], [43.078422, -89.3871497, 0.5], [43.0665465, -89.3983676, 0.5], [43.0683025, -89.4023642, 0.5], [43.0762717, -89.401433, 0.5], [43.0715774, -89.3843366, 0.5], [43.0769409, -89.4001274, 0.5], [43.0768869, -89.4005106, 0.5], [43.07322, -89.4053662, 0.5], [43.0750319, -89.4032298, 0.5], [43.0747171, -89.4038759, 0.5], [43.0768739, -89.4001301, 0.5], [43.0776673, -89.384628, 0.5], [43.0759435, -89.4019283, 0.5], [43.076395, -89.4000935, 0.5], [43.0766277, -89.3836661, 0.5], [43.0784357, -89.3847565, 0.5], [43.0776709, -89.384195, 0.5], [43.071559, -89.3843626, 0.5], [43.0731135, -89.4052507, 0.5], [43.065163, -89.3951882, 0.5], [43.0776908, -89.3847956, 0.5], [43.0718555, -89.3841139, 0.5], [43.0740293, -89.4044563, 0.5], [43.0706851, -89.3845845, 0.5], [43.0674269, -89.4013224, 0.5], [43.072649, -89.3838539, 0.5], [43.0786526, -89.3896364, 0.5], [43.072043, -89.4067807, 0.5], [43.0693508, -89.4036092, 0.5], [43.0709516, -89.4058288, 0.5], [43.0783326, -89.3871929, 0.5], [43.0753838, -89.3829722, 0.5], [43.0682442, -89.4023625, 0.5], [43.0697493, -89.4036837, 0.5], [43.0717368, -89.3841163, 0.5], [43.0774339, -89.3839768, 0.5], [43.0760429, -89.4013986, 0.5], [43.0709371, -89.4058452, 0.5], [43.0759566, -89.4018508, 0.5], [43.065187, -89.3966194, 0.5], [43.077444, -89.3839775, 0.5], [43.068304, -89.4024733, 0.5], [43.0694314, -89.4039627, 0.5], [43.0649886, -89.3894069, 0.5], [43.0697492, -89.4035406, 0.5], [43.0711241, -89.4060918, 0.5], [43.0717154, -89.3841168, 0.5], [43.0724954, -89.384141, 0.5], [43.0781171, -89.3845758, 0.5], [43.0696385, -89.4036859, 0.5], [43.0784791, -89.3853547, 0.5], [43.0650532, -89.391965, 0.5], [43.0730679, -89.4056392, 0.5], [43.0769445, -89.4004621, 0.5], [43.0734521, -89.4051958, 0.5], [43.065335, -89.3973615, 0.5], [43.0682041, -89.4023615, 0.5], [43.065112, -89.3952537, 0.5], [43.0760264, -89.4019491, 0.5], [43.0682004, -89.4023614, 0.5], [43.0776772, -89.3840908, 0.5], [43.0769977, -89.4005034, 0.5], [43.0720068, -89.4061216, 0.5], [43.0694975, -89.4039631, 0.5], [43.0766469, -89.401282, 0.5], [43.0695749, -89.4040722, 0.5], [43.0775776, -89.3840884, 0.5], [43.0732218, -89.4055379, 0.5], [43.0700196, -89.4032302, 0.5], [43.0650976, -89.3955964, 0.5], [43.0682436, -89.402473, 0.5], [43.0718345, -89.3842518, 0.5], [43.076997, -89.4004603, 0.5], [43.0650935, -89.395057, 0.5], [43.0769436, -89.4003896, 0.5], [43.0741342, -89.4042445, 0.5], [43.0786254, -89.3866066, 0.5], [43.065008, -89.3919047, 0.5], [43.0786485, -89.3863926, 0.5], [43.0746673, -89.3824178, 0.5], [43.0683055, -89.402583, 0.5], [43.0787315, -89.3917601, 0.5], [43.078419, -89.3918101, 0.5], [43.0731695, -89.405538, 0.5], [43.0704893, -89.3848556, 0.5], [43.0776846, -89.3839952, 0.5], [43.0695767, -89.4041798, 0.5], [43.0650861, -89.3966312, 0.5], [43.0760671, -89.4020043, 0.5], [43.0775473, -89.3839851, 0.5], [43.077229, -89.3840992, 0.5], [43.0690469, -89.4036126, 0.5], [43.0681929, -89.4024727, 0.5], [43.0659204, -89.3914465, 0.5], [43.0731479, -89.4055374, 0.5], [43.0712171, -89.406106, 0.5], [43.0704716, -89.3848326, 0.5], [43.078691, -89.387326, 0.5], [43.0738924, -89.3828559, 0.5], [43.0737138, -89.3831146, 0.5], [43.073143, -89.4057335, 0.5], [43.0787637, -89.3897804, 0.5], [43.0694956, -89.4040703, 0.5], [43.0741484, -89.4043029, 0.5], [43.0704598, -89.3844358, 0.5], [43.0668997, -89.4006985, 0.5], [43.0786781, -89.3864412, 0.5], [43.0732219, -89.4056411, 0.5], [43.0754513, -89.3827916, 0.5], [43.0651687, -89.397034, 0.5], [43.0649816, -89.391968, 0.5], [43.0651371, -89.3949986, 0.5], [43.0787152, -89.38779, 0.5], [43.0756737, -89.3830927, 0.5], [43.0731885, -89.4056413, 0.5], [43.0741351, -89.4046938, 0.5], [43.0704595, -89.384414, 0.5], [43.0721311, -89.3838405, 0.5], [43.0682455, -89.4025821, 0.5], [43.0747521, -89.4041544, 0.5], [43.0777941, -89.384088, 0.5], [43.0692655, -89.4039636, 0.5], [43.0750699, -89.4035228, 0.5], [43.0677529, -89.4019654, 0.5], [43.0734539, -89.405373, 0.5], [43.0649608, -89.3918288, 0.5], [43.0770775, -89.4002939, 0.5], [43.0741202, -89.404704, 0.5], [43.0785764, -89.385359, 0.5], [43.0786993, -89.3877678, 0.5], [43.0651205, -89.3981439, 0.5], [43.0786586, -89.3865264, 0.5], [43.0749327, -89.4039336, 0.5], [43.0706525, -89.3843841, 0.5], [43.066893, -89.4005187, 0.5], [43.0786944, -89.3865763, 0.5], [43.0771009, -89.4002877, 0.5], [43.0736117, -89.4051965, 0.5], [43.0768725, -89.4004423, 0.5], [43.0775028, -89.3839007, 0.5], [43.0694966, -89.4041811, 0.5], [43.0742056, -89.4042798, 0.5], [43.0706408, -89.3843697, 0.5], [43.0651858, -89.3957143, 0.5], [43.074709, -89.3823194, 0.5], [43.0746254, -89.3823193, 0.5], [43.0741774, -89.4046801, 0.5], [43.0783155, -89.3876999, 0.5], [43.0772293, -89.3839867, 0.5], [43.0681873, -89.4025821, 0.5], [43.0788128, -89.389715, 0.5], [43.0770517, -89.4007031, 0.5], [43.07231, -89.3841428, 0.5], [43.0786069, -89.3846498, 0.5], [43.0772291, -89.3839734, 0.5], [43.0787627, -89.3878563, 0.5], [43.073505, -89.4053745, 0.5], [43.0650901, -89.3980989, 0.5], [43.0777961, -89.3839966, 0.5], [43.073455, -89.4054583, 0.5], [43.0781361, -89.3845334, 0.5], [43.0662388, -89.3980996, 0.5], [43.0720785, -89.3837707, 0.5], [43.0787292, -89.3859651, 0.5], [43.0762199, -89.4019128, 0.5], [43.0732222, -89.4058106, 0.5], [43.0678267, -89.4019638, 0.5], [43.07466, -89.3822869, 0.5], [43.0721921, -89.3837552, 0.5], [43.0676724, -89.4019669, 0.5], [43.0705421, -89.4056051, 0.5], [43.0721613, -89.407263, 0.5], [43.0787533, -89.3865448, 0.5], [43.0662353, -89.3983622, 0.5], [43.0770173, -89.4007347, 0.5], [43.0755646, -89.3829286, 0.5], [43.074672, -89.3822686, 0.5], [43.0662346, -89.3983819, 0.5], [43.0722091, -89.3837741, 0.5], [43.066807, -89.4005126, 0.5], [43.073504, -89.4054562, 0.5], [43.0723115, -89.3842347, 0.5], [43.0693542, -89.4040682, 0.5], [43.078556, -89.3845867, 0.5], [43.0769916, -89.4007592, 0.5], [43.0775613, -89.3838089, 0.5], [43.0742659, -89.4046728, 0.5], [43.0732208, -89.4059345, 0.5], [43.0649297, -89.3957835, 0.5], [43.0787478, -89.3896326, 0.5], [43.0754849, -89.4030783, 0.5], [43.078877, -89.3893375, 0.5], [43.0787802, -89.3860317, 0.5], [43.0742795, -89.4046589, 0.5], [43.0768753, -89.3832476, 0.5], [43.0746045, -89.4041716, 0.5], [43.0743414, -89.4041634, 0.5], [43.0771496, -89.4006847, 0.5], [43.0788106, -89.3865684, 0.5], [43.0742446, -89.4048497, 0.5], [43.0749329, -89.4041157, 0.5], [43.0721388, -89.383686, 0.5], [43.0703027, -89.3843651, 0.5], [43.0722598, -89.4072426, 0.5], [43.0705438, -89.4057132, 0.5], [43.0736118, -89.4053726, 0.5], [43.0763576, -89.4018285, 0.5], [43.0721811, -89.4073662, 0.5], [43.0768904, -89.3832294, 0.5], [43.0771641, -89.4006791, 0.5], [43.0695814, -89.4044715, 0.5], [43.0705412, -89.4054873, 0.5], [43.0679088, -89.4023627, 0.5], [43.0760216, -89.4022885, 0.5], [43.0775955, -89.3837558, 0.5], [43.0649424, -89.3947845, 0.5], [43.0724788, -89.3833594, 0.5], [43.07855, -89.3875363, 0.5], [43.0693539, -89.40418, 0.5], [43.070279, -89.384378, 0.5], [43.0682499, -89.4028386, 0.5], [43.0789127, -89.3895721, 0.5], [43.0651686, -89.3952857, 0.5], [43.0769138, -89.3832833, 0.5], [43.0789184, -89.3893932, 0.5], [43.0751103, -89.4038892, 0.5], [43.072371, -89.3835049, 0.5], [43.075228, -89.4036694, 0.5], [43.0757772, -89.4015071, 0.5], [43.0733408, -89.4058896, 0.5], [43.0769868, -89.3833687, 0.5], [43.0706814, -89.3841401, 0.5], [43.0788699, -89.3875719, 0.5], [43.0754988, -89.4031866, 0.5], [43.0747599, -89.3821591, 0.5], [43.0732196, -89.4060605, 0.5], [43.0769188, -89.4006213, 0.5], [43.0770013, -89.3833833, 0.5], [43.0736127, -89.4054542, 0.5], [43.0679082, -89.4022899, 0.5], [43.0751375, -89.4038777, 0.5], [43.0757685, -89.4013626, 0.5], [43.0651685, -89.3915797, 0.5], [43.0789514, -89.3900177, 0.5], [43.0762474, -89.3831616, 0.5], [43.072342, -89.4072324, 0.5], [43.0769339, -89.3831549, 0.5], [43.0788468, -89.3859366, 0.5], [43.0789472, -89.3895206, 0.5], [43.0650261, -89.3970114, 0.5], [43.0722818, -89.4073593, 0.5], [43.0679088, -89.402471, 0.5], [43.0648886, -89.3948469, 0.5], [43.0722029, -89.4074759, 0.5], [43.0695016, -89.4044751, 0.5], [43.0781164, -89.3841834, 0.5], [43.0650029, -89.3947238, 0.5], [43.0787411, -89.3841795, 0.5], [43.0724296, -89.3832766, 0.5], [43.0679392, -89.4022904, 0.5], [43.0743884, -89.4046147, 0.5], [43.0743325, -89.4045129, 0.5], [43.0693536, -89.4042947, 0.5], [43.0648894, -89.3946818, 0.5], [43.0789179, -89.3876454, 0.5], [43.0723166, -89.3834363, 0.5], [43.0769733, -89.3832037, 0.5], [43.0781156, -89.3842181, 0.5], [43.0788485, -89.3894904, 0.5], [43.07898, -89.3894715, 0.5], [43.0744068, -89.4046343, 0.5], [43.0733424, -89.4060622, 0.5], [43.0728248, -89.4054168, 0.5], [43.071135, -89.4066655, 0.5], [43.0759128, -89.4022902, 0.5], [43.0665949, -89.4006726, 0.5], [43.0769571, -89.4010599, 0.5], [43.0677607, -89.402357, 0.5], [43.0787718, -89.3844149, 0.5], [43.0751492, -89.403965, 0.5], [43.0770468, -89.3833094, 0.5], [43.0705909, -89.3841407, 0.5], [43.0743998, -89.4040289, 0.5], [43.0695844, -89.4046539, 0.5], [43.076982, -89.3830802, 0.5], [43.074205, -89.4050672, 0.5], [43.0789124, -89.3860311, 0.5], [43.0743254, -89.4044474, 0.5], [43.0703988, -89.4054857, 0.5], [43.0648882, -89.3977933, 0.5], [43.0744295, -89.4046707, 0.5], [43.0747492, -89.4045877, 0.5], [43.0723009, -89.4074521, 0.5], [43.0649305, -89.3946386, 0.5], [43.0781164, -89.3840804, 0.5], [43.072368, -89.4073502, 0.5], [43.0787973, -89.3843786, 0.5], [43.0678042, -89.4022881, 0.5], [43.0765087, -89.4018871, 0.5], [43.0682533, -89.4030408, 0.5], [43.078809, -89.3895451, 0.5], [43.0768103, -89.4006582, 0.5], [43.0752501, -89.4038538, 0.5], [43.0734569, -89.4059763, 0.5], [43.0789763, -89.3877304, 0.5], [43.0702417, -89.3841692, 0.5], [43.0665754, -89.4006259, 0.5], [43.0761689, -89.3992338, 0.5], [43.0787272, -89.3840581, 0.5], [43.0723656, -89.3831924, 0.5], [43.0770272, -89.3831379, 0.5], [43.0759196, -89.3827294, 0.5], [43.0649115, -89.3978344, 0.5], [43.0656183, -89.3911118, 0.5], [43.0650992, -89.3900544, 0.5], [43.0748618, -89.3820322, 0.5], [43.0693944, -89.4044775, 0.5], [43.0751606, -89.4040564, 0.5], [43.0723564, -89.3832055, 0.5], [43.0744576, -89.4040173, 0.5], [43.0789721, -89.3874231, 0.5], [43.0722543, -89.3833506, 0.5], [43.0785208, -89.3856896, 0.5], [43.0753888, -89.4036351, 0.5], [43.0744681, -89.3820319, 0.5], [43.0732238, -89.4062648, 0.5], [43.0787154, -89.3843388, 0.5], [43.0755236, -89.4033974, 0.5], [43.0677609, -89.4024702, 0.5], [43.0771051, -89.3832241, 0.5], [43.0745375, -89.404572, 0.5], [43.0734206, -89.3827255, 0.5], [43.0695862, -89.4047644, 0.5], [43.0723799, -89.4074342, 0.5], [43.0755806, -89.4033963, 0.5], [43.0790678, -89.3901549, 0.5], [43.0664863, -89.4006596, 0.5], [43.0704725, -89.3841353, 0.5], [43.0744397, -89.4038986, 0.5], [43.078742, -89.3842982, 0.5], [43.0755288, -89.4034526, 0.5], [43.0734651, -89.4061392, 0.5], [43.0787285, -89.383955, 0.5], [43.0753331, -89.4038343, 0.5], [43.0650732, -89.3923296, 0.5], [43.0772121, -89.4010508, 0.5], [43.078747, -89.3850016, 0.5], [43.0655676, -89.3911847, 0.5], [43.0790273, -89.3874876, 0.5], [43.0783, -89.3841786, 0.5], [43.0744214, -89.4048372, 0.5], [43.076388, -89.38296, 0.5], [43.0697209, -89.4046507, 0.5], [43.0772251, -89.4010457, 0.5], [43.0789286, -89.3842102, 0.5], [43.0758082, -89.3825862, 0.5], [43.0712985, -89.4066614, 0.5], [43.064924, -89.3968065, 0.5], [43.0733441, -89.4062938, 0.5], [43.0791474, -89.3900144, 0.5], [43.0704863, -89.3842937, 0.5], [43.0677633, -89.4025843, 0.5], [43.0675932, -89.4023599, 0.5], [43.0675863, -89.4023511, 0.5], [43.0695065, -89.4047646, 0.5], [43.0720042, -89.4075828, 0.5], [43.0745272, -89.4048298, 0.5], [43.0770982, -89.4012177, 0.5], [43.0746641, -89.381906, 0.5], [43.070959, -89.4066988, 0.5], [43.0647686, -89.3944527, 0.5], [43.0771807, -89.3834868, 0.5], [43.0655018, -89.3911065, 0.5], [43.0654169, -89.3913121, 0.5], [43.0766579, -89.3829368, 0.5], [43.0753431, -89.4039247, 0.5], [43.0791798, -89.3900523, 0.5], [43.0747537, -89.3819127, 0.5], [43.0754082, -89.4038206, 0.5], [43.0791471, -89.3896964, 0.5], [43.0790855, -89.3875733, 0.5], [43.0760211, -89.3825825, 0.5], [43.0745613, -89.3818952, 0.5], [43.0782992, -89.3840726, 0.5], [43.0735054, -89.3826054, 0.5], [43.0682574, -89.4032826, 0.5], [43.0791602, -89.3896797, 0.5], [43.0666503, -89.4001375, 0.5], [43.0687509, -89.4039598, 0.5], [43.076033, -89.3825977, 0.5], [43.0658201, -89.3983655, 0.5], [43.0747259, -89.3819013, 0.5], [43.0746621, -89.3818281, 0.5], [43.0708193, -89.405383, 0.5], [43.0746063, -89.3819097, 0.5], [43.0791541, -89.3889731, 0.5], [43.0788376, -89.3839284, 0.5], [43.0672683, -89.4020298, 0.5], [43.0708981, -89.4066994, 0.5], [43.0675933, -89.4024695, 0.5], [43.0653739, -89.3912559, 0.5], [43.0767128, -89.3828686, 0.5], [43.0790761, -89.3862538, 0.5], [43.0760648, -89.4027679, 0.5], [43.0666272, -89.4001552, 0.5], [43.0790268, -89.3841781, 0.5], [43.0789337, -89.3840537, 0.5], [43.0645669, -89.391311, 0.5], [43.064712, -89.3945284, 0.5], [43.0695901, -89.4049998, 0.5], [43.0772514, -89.3833949, 0.5], [43.0701433, -89.4057085, 0.5], [43.0734717, -89.4063391, 0.5], [43.0680215, -89.4030438, 0.5], [43.0791848, -89.3891993, 0.5], [43.0783, -89.3843583, 0.5], [43.0666344, -89.4010995, 0.5], [43.0666563, -89.4000613, 0.5], [43.0789801, -89.3845053, 0.5], [43.0662207, -89.3990283, 0.5], [43.0791887, -89.389018, 0.5], [43.0792067, -89.3897729, 0.5], [43.070009, -89.3847834, 0.5], [43.0790811, -89.3854561, 0.5], [43.0783616, -89.3859158, 0.5], [43.0759125, -89.3824402, 0.5], [43.0792318, -89.3899303, 0.5], [43.075942, -89.4029936, 0.5], [43.0750259, -89.4047258, 0.5], [43.0645262, -89.3912532, 0.5], [43.0772914, -89.3833439, 0.5], [43.0755273, -89.4037964, 0.5], [43.0789242, -89.3838968, 0.5], [43.0675946, -89.4025826, 0.5], [43.0698399, -89.3843893, 0.5], [43.0772664, -89.4013445, 0.5], [43.0695188, -89.4050017, 0.5], [43.0662708, -89.3990286, 0.5], [43.0781133, -89.3837173, 0.5], [43.0790817, -89.3888791, 0.5], [43.0770841, -89.4014382, 0.5], [43.0761088, -89.3827126, 0.5], [43.0765131, -89.3827538, 0.5], [43.0761298, -89.3826883, 0.5], [43.0747269, -89.38175, 0.5], [43.0791166, -89.3841604, 0.5], [43.066219, -89.3991088, 0.5], [43.0675861, -89.4026029, 0.5], [43.0772773, -89.4013396, 0.5], [43.0791612, -89.3871396, 0.5], [43.0701433, -89.4058223, 0.5], [43.0761604, -89.402814, 0.5], [43.074991, -89.4047289, 0.5], [43.0677672, -89.4028435, 0.5], [43.0666382, -89.4009936, 0.5], [43.0789471, -89.3847578, 0.5], [43.0760248, -89.4029083, 0.5], [43.0755634, -89.4037934, 0.5], [43.0791343, -89.3855262, 0.5], [43.0700611, -89.3848544, 0.5], [43.0748699, -89.3817463, 0.5], [43.0662088, -89.4006349, 0.5], [43.0747288, -89.381695, 0.5], [43.0664937, -89.4001486, 0.5], [43.0746005, -89.381704, 0.5], [43.0755369, -89.4038853, 0.5], [43.0792872, -89.3898678, 0.5], [43.0792645, -89.3889126, 0.5], [43.0698294, -89.3842956, 0.5], [43.0687817, -89.4040588, 0.5], [43.0672665, -89.4022785, 0.5], [43.075732, -89.4037619, 0.5], [43.0711419, -89.4072337, 0.5], [43.0661731, -89.4006315, 0.5], [43.0792195, -89.3872142, 0.5], [43.0699915, -89.4057067, 0.5], [43.0765623, -89.3826728, 0.5], [43.0698649, -89.3841793, 0.5], [43.0711423, -89.4072607, 0.5], [43.0759757, -89.3820781, 0.5], [43.067684, -89.4028444, 0.5], [43.0792343, -89.3871926, 0.5], [43.0731678, -89.3823938, 0.5], [43.0733312, -89.3821523, 0.5], [43.074659, -89.3816983, 0.5], [43.0748941, -89.4047326, 0.5], [43.0761872, -89.3823422, 0.5], [43.0745751, -89.3816311, 0.5], [43.0731689, -89.3830817, 0.5], [43.0664574, -89.4010847, 0.5], [43.0755468, -89.4039774, 0.5], [43.0747269, -89.3815912, 0.5], [43.0687814, -89.404178, 0.5], [43.0692134, -89.4047599, 0.5], [43.0759776, -89.3820379, 0.5], [43.0757953, -89.4037517, 0.5], [43.0762037, -89.382363, 0.5], [43.0698617, -89.3845829, 0.5], [43.0715762, -89.4073672, 0.5], [43.0745747, -89.3815905, 0.5], [43.0757951, -89.4037223, 0.5], [43.070731, -89.3837402, 0.5], [43.0699933, -89.4058214, 0.5], [43.0759628, -89.4030817, 0.5], [43.0792327, -89.3853856, 0.5], [43.0647511, -89.3910941, 0.5], [43.0792831, -89.3872581, 0.5], [43.0698636, -89.384295, 0.5], [43.0791151, -89.3839348, 0.5], [43.0711439, -89.4073748, 0.5], [43.0648775, -89.3977507, 0.5], [43.0750644, -89.4049969, 0.5], [43.0793158, -89.3881801, 0.5], [43.0732768, -89.3820746, 0.5], [43.0772917, -89.4015984, 0.5], [43.0731108, -89.3823155, 0.5], [43.0757953, -89.4038272, 0.5], [43.0746566, -89.3815909, 0.5], [43.076026, -89.3819682, 0.5], [43.0664551, -89.4011926, 0.5], [43.077309, -89.4015953, 0.5], [43.0656624, -89.3981539, 0.5], [43.0760756, -89.3821989, 0.5], [43.0792159, -89.3845723, 0.5], [43.0793348, -89.3878881, 0.5], [43.0662548, -89.4008532, 0.5], [43.078614, -89.3836371, 0.5], [43.0671279, -89.3861911, 0.5], [43.075032, -89.4050059, 0.5], [43.0762588, -89.382275, 0.5], [43.0663501, -89.4010757, 0.5], [43.066944, -89.4020213, 0.5], [43.0790635, -89.3886521, 0.5], [43.0715765, -89.407242, 0.5], [43.0792934, -89.3854749, 0.5], [43.0679, -89.4032873, 0.5], [43.0663497, -89.4010926, 0.5], [43.0788758, -89.3851852, 0.5], [43.0709647, -89.4072407, 0.5], [43.0697842, -89.3846889, 0.5], [43.0793978, -89.3906217, 0.5], [43.0711939, -89.4070605, 0.5], [43.0709807, -89.4072592, 0.5], [43.0708014, -89.3838325, 0.5], [43.0792678, -89.3845, 0.5], [43.0774085, -89.3826265, 0.5], [43.0711457, -89.4074863, 0.5], [43.0732179, -89.3820052, 0.5], [43.0730512, -89.3822417, 0.5], [43.0738039, -89.4063134, 0.5], [43.0762605, -89.38296, 0.5], [43.0643173, -89.391524, 0.5], [43.0793422, -89.3868856, 0.5], [43.0701563, -89.4061773, 0.5], [43.0774713, -89.3827126, 0.5], [43.0711462, -89.4075158, 0.5], [43.0789695, -89.3868943, 0.5], [43.0705284, -89.4067037, 0.5], [43.0792845, -89.3879554, 0.5], [43.0793804, -89.3880805, 0.5], [43.0774761, -89.3827191, 0.5], [43.0786635, -89.3835661, 0.5], [43.0695417, -89.3843962, 0.5], [43.0760845, -89.3818675, 0.5], [43.070825, -89.383598, 0.5], [43.0763094, -89.3821988, 0.5], [43.07614, -89.3821109, 0.5], [43.0759383, -89.4037215, 0.5], [43.0760815, -89.4031711, 0.5], [43.0642898, -89.3904148, 0.5], [43.0663082, -89.4011477, 0.5], [43.0663522, -89.4009719, 0.5], [43.0709034, -89.4072447, 0.5], [43.0695203, -89.3843967, 0.5], [43.0732534, -89.3819545, 0.5], [43.0683243, -89.4039592, 0.5], [43.0793299, -89.3851031, 0.5], [43.0730189, -89.3822895, 0.5], [43.0696845, -89.4055958, 0.5], [43.0664007, -89.4011736, 0.5], [43.0734749, -89.4068667, 0.5], [43.0763128, -89.3821662, 0.5], [43.0700018, -89.3839248, 0.5], [43.0651021, -89.3939762, 0.5], [43.0709831, -89.407374, 0.5], [43.0793931, -89.3869635, 0.5], [43.079297, -89.3868223, 0.5], [43.0644815, -89.3907961, 0.5], [43.067774, -89.4032892, 0.5], [43.0642607, -89.3914615, 0.5], [43.0644579, -89.3990942, 0.5], [43.0662308, -89.4010667, 0.5], [43.0750903, -89.4052184, 0.5], [43.066309, -89.4012121, 0.5], [43.0662551, -89.401147, 0.5], [43.07944, -89.3877432, 0.5], [43.0695997, -89.4055882, 0.5], [43.0750928, -89.3814257, 0.5], [43.0691558, -89.404976, 0.5], [43.0658066, -89.3990236, 0.5], [43.0794534, -89.3880272, 0.5], [43.0678997, -89.4034596, 0.5], [43.0752463, -89.4049533, 0.5], [43.0671347, -89.40247, 0.5], [43.0682691, -89.4039591, 0.5], [43.0751041, -89.3814392, 0.5], [43.0649224, -89.390929, 0.5], [43.0750507, -89.4052275, 0.5], [43.0793791, -89.3851765, 0.5], [43.06619, -89.4000332, 0.5], [43.0764025, -89.3827833, 0.5], [43.0694934, -89.384489, 0.5], [43.0762596, -89.3821144, 0.5], [43.0669436, -89.4022731, 0.5], [43.0696858, -89.4057057, 0.5], [43.0695485, -89.3843001, 0.5], [43.0761451, -89.3819715, 0.5], [43.0738064, -89.4064866, 0.5], [43.0708961, -89.3836939, 0.5], [43.0745796, -89.4055201, 0.5], [43.0789845, -89.3850308, 0.5], [43.0750621, -89.381389, 0.5], [43.0729547, -89.3821133, 0.5], [43.0647389, -89.390769, 0.5], [43.0709847, -89.4074835, 0.5], [43.0642186, -89.3913698, 0.5], [43.0773222, -89.4019238, 0.5], [43.0676905, -89.4032904, 0.5], [43.0794584, -89.3868692, 0.5], [43.0695259, -89.4056069, 0.5], [43.0775149, -89.3823509, 0.5], [43.0651775, -89.3938663, 0.5], [43.0773398, -89.40192, 0.5], [43.0793986, -89.3881044, 0.5], [43.0696015, -89.4057067, 0.5], [43.0694712, -89.3845652, 0.5], [43.0682704, -89.4040635, 0.5], [43.0730846, -89.3818303, 0.5], [43.0725092, -89.4085209, 0.5], [43.0729213, -89.3821599, 0.5], [43.0669434, -89.4023597, 0.5], [43.0671357, -89.4025835, 0.5], [43.0663086, -89.4013536, 0.5], [43.0755307, -89.4028627, 0.5], [43.0695028, -89.4056068, 0.5], [43.0696993, -89.4058297, 0.5], [43.0694927, -89.3841869, 0.5], [43.0743163, -89.4061149, 0.5], [43.0693715, -89.3844001, 0.5], [43.066213, -89.3997346, 0.5], [43.0641751, -89.3915801, 0.5], [43.0718251, -89.3825055, 0.5], [43.0762006, -89.4030085, 0.5], [43.0732312, -89.4072645, 0.5], [43.0717248, -89.3826487, 0.5], [43.0733623, -89.3817953, 0.5], [43.0660958, -89.4000269, 0.5], [43.077565, -89.3824107, 0.5], [43.0641727, -89.391725, 0.5], [43.0662783, -89.4013536, 0.5], [43.0693679, -89.3844283, 0.5], [43.0718356, -89.3824779, 0.5], [43.0662682, -89.4013528, 0.5], [43.0795077, -89.3869392, 0.5], [43.0791931, -89.3849433, 0.5], [43.0731208, -89.3817796, 0.5], [43.0795484, -89.3878934, 0.5], [43.0784031, -89.3833623, 0.5], [43.077631, -89.3824895, 0.5], [43.0652253, -89.3941463, 0.5], [43.0794482, -89.384741, 0.5], [43.0740441, -89.4063108, 0.5], [43.0794648, -89.3849105, 0.5], [43.0695067, -89.3841234, 0.5], [43.0752531, -89.4051849, 0.5], [43.075115, -89.4054448, 0.5], [43.077568, -89.382274, 0.5], [43.0725606, -89.4085991, 0.5], [43.0656447, -89.3990173, 0.5], [43.0682711, -89.4041762, 0.5], [43.0669433, -89.4024698, 0.5], [43.0733534, -89.4072679, 0.5], [43.069384, -89.3843028, 0.5], [43.069505, -89.4057139, 0.5], [43.0743184, -89.4062175, 0.5], [43.0660417, -89.4010516, 0.5], [43.0641262, -89.3916505, 0.5], [43.0643237, -89.3992814, 0.5], [43.0694874, -89.3843011, 0.5], [43.0750704, -89.4054528, 0.5], [43.0696037, -89.4058485, 0.5], [43.0660607, -89.4011442, 0.5], [43.0711513, -89.4078914, 0.5], [43.0733068, -89.3817215, 0.5], [43.0776176, -89.3823387, 0.5], [43.0732281, -89.4073744, 0.5], [43.0742239, -89.4062177, 0.5], [43.0670158, -89.385764, 0.5], [43.0681601, -89.4040665, 0.5], [43.0663071, -89.3997353, 0.5], [43.074547, -89.4057494, 0.5], [43.0758741, -89.4043435, 0.5], [43.0784542, -89.3832897, 0.5], [43.077681, -89.3824213, 0.5], [43.0677784, -89.4036106, 0.5], [43.0650946, -89.3910686, 0.5], [43.079518, -89.3849783, 0.5], [43.0750753, -89.4055067, 0.5], [43.0664507, -89.4015214, 0.5], [43.0644474, -89.3912535, 0.5], [43.0795185, -89.3848349, 0.5], [43.0754509, -89.4048745, 0.5], [43.0776197, -89.3821962, 0.5], [43.0647065, -89.3905217, 0.5], [43.0732249, -89.407437, 0.5], [43.0790848, -89.3849609, 0.5], [43.0733543, -89.4073734, 0.5], [43.0729675, -89.3816734, 0.5], [43.0792163, -89.3885948, 0.5], [43.0734791, -89.4072701, 0.5], [43.0730375, -89.3816679, 0.5], [43.0796358, -89.3882618, 0.5], [43.0695068, -89.4058245, 0.5], [43.0660199, -89.4009457, 0.5], [43.0680216, -89.4039569, 0.5], [43.0695337, -89.4058463, 0.5], [43.0643783, -89.3993628, 0.5], [43.07059, -89.4072461, 0.5], [43.0742263, -89.4063087, 0.5], [43.0665421, -89.4009837, 0.5], [43.0794122, -89.3858496, 0.5], [43.0754621, -89.4049846, 0.5], [43.0759271, -89.404329, 0.5], [43.0796516, -89.3885781, 0.5], [43.0727919, -89.3818964, 0.5], [43.0669491, -89.3858053, 0.5], [43.0740107, -89.3811877, 0.5], [43.0776747, -89.3822606, 0.5], [43.0729529, -89.3816537, 0.5], [43.0716123, -89.3824891, 0.5], [43.0740475, -89.4064843, 0.5], [43.0752889, -89.381163, 0.5], [43.0681601, -89.4041753, 0.5], [43.0754448, -89.4048133, 0.5], [43.0662788, -89.4015649, 0.5], [43.0694026, -89.4057117, 0.5], [43.0724438, -89.4087541, 0.5], [43.0663158, -89.401609, 0.5], [43.0796012, -89.3865216, 0.5], [43.0796673, -89.388588, 0.5], [43.0717193, -89.3823375, 0.5], [43.075244, -89.405422, 0.5], [43.0729393, -89.3816354, 0.5], [43.0777362, -89.3823418, 0.5], [43.07958, -89.3850633, 0.5], [43.0754726, -89.4050231, 0.5], [43.07957, -89.3849039, 0.5], [43.0711531, -89.4080415, 0.5], [43.0676947, -89.4036102, 0.5], [43.0730039, -89.3816226, 0.5], [43.0653278, -89.3940845, 0.5], [43.0647764, -89.3990937, 0.5], [43.079689, -89.388586, 0.5], [43.0643293, -89.3993602, 0.5], [43.064765, -89.3905784, 0.5], [43.0711639, -89.4080412, 0.5], [43.0795853, -89.3847638, 0.5], [43.0733551, -89.4074562, 0.5], [43.0752678, -89.4054156, 0.5], [43.0727596, -89.381945, 0.5], [43.0705335, -89.4072464, 0.5], [43.0752505, -89.3811141, 0.5], [43.0644067, -89.3994045, 0.5], [43.0715784, -89.3825307, 0.5], [43.0709817, -89.4078472, 0.5], [43.0734745, -89.4073597, 0.5], [43.0712816, -89.4078888, 0.5], [43.0730289, -89.3815872, 0.5], [43.0740476, -89.3811366, 0.5], [43.0644052, -89.3903457, 0.5], [43.0770788, -89.4024295, 0.5], [43.0757732, -89.404427, 0.5], [43.0680213, -89.4040643, 0.5], [43.0724754, -89.4088181, 0.5], [43.0795823, -89.3883443, 0.5], [43.0752363, -89.4053546, 0.5], [43.0755587, -89.3815056, 0.5], [43.0729757, -89.3815847, 0.5], [43.078779, -89.3831563, 0.5], [43.0697026, -89.4061651, 0.5], [43.0796968, -89.3884938, 0.5], [43.0796532, -89.3871455, 0.5], [43.0687794, -89.4049727, 0.5], [43.0736336, -89.3815535, 0.5], [43.0797017, -89.3883501, 0.5], [43.0705912, -89.4073702, 0.5], [43.0734743, -89.4074019, 0.5], [43.0754767, -89.4051002, 0.5], [43.0730509, -89.3815557, 0.5], [43.0796572, -89.3865909, 0.5], [43.0755492, -89.3815189, 0.5], [43.069407, -89.4058265, 0.5], [43.0739456, -89.3811096, 0.5], [43.073001, -89.3815498, 0.5], [43.0753564, -89.3810819, 0.5], [43.0712078, -89.4080175, 0.5], [43.0712082, -89.4080626, 0.5], [43.0749315, -89.4055086, 0.5], [43.0796312, -89.3849854, 0.5], [43.0796274, -89.3848221, 0.5], [43.06816, -89.404306, 0.5], [43.0644087, -89.399484, 0.5], [43.072662, -89.4088464, 0.5], [43.0705877, -89.4070863, 0.5], [43.0647666, -89.3903897, 0.5], [43.0705618, -89.4073699, 0.5], [43.0727029, -89.3820306, 0.5], [43.0794413, -89.383151, 0.5], [43.0710684, -89.4080417, 0.5], [43.0741215, -89.3810302, 0.5], [43.075168, -89.3810109, 0.5], [43.079616, -89.384501, 0.5], [43.0747152, -89.3807351, 0.5], [43.0641767, -89.3994884, 0.5], [43.0643692, -89.3919794, 0.5], [43.0730234, -89.381519, 0.5], [43.0729396, -89.3815371, 0.5], [43.0772421, -89.4024216, 0.5], [43.0751496, -89.4057664, 0.5], [43.0730796, -89.3815154, 0.5], [43.0734738, -89.4074623, 0.5], [43.0773948, -89.3820483, 0.5], [43.0772832, -89.3820548, 0.5], [43.0664494, -89.4017568, 0.5], [43.0726918, -89.3820474, 0.5], [43.071638, -89.3826082, 0.5], [43.0639757, -89.3920042, 0.5], [43.0710654, -89.4078466, 0.5], [43.0705347, -89.4073696, 0.5], [43.0694338, -89.3855655, 0.5], [43.0657078, -89.4009178, 0.5], [43.0753126, -89.3810239, 0.5], [43.0751811, -89.3809922, 0.5], [43.0756161, -89.3814257, 0.5], [43.071517, -89.3826218, 0.5], [43.0723173, -89.4088052, 0.5], [43.0737912, -89.3814919, 0.5], [43.0749305, -89.4054485, 0.5], [43.0746313, -89.4061187, 0.5], [43.0740036, -89.3810236, 0.5], [43.068161, -89.4043688, 0.5], [43.0696086, -89.4061647, 0.5], [43.073579, -89.3814804, 0.5], [43.0751021, -89.4057752, 0.5], [43.0738007, -89.3815032, 0.5], [43.0796486, -89.3884308, 0.5], [43.0686972, -89.4049722, 0.5], [43.0738926, -89.3810439, 0.5], [43.0639852, -89.3912349, 0.5], [43.0730518, -89.381479, 0.5], [43.0691161, -89.3846492, 0.5], [43.0654796, -89.398797, 0.5], [43.0756572, -89.4048347, 0.5], [43.0664187, -89.4017566, 0.5], [43.0691586, -89.4055935, 0.5], [43.079552, -89.3833116, 0.5], [43.0778501, -89.3827721, 0.5], [43.0737099, -89.407345, 0.5], [43.0754153, -89.3810014, 0.5], [43.0764627, -89.4027144, 0.5], [43.0651215, -89.3935022, 0.5], [43.06939, -89.4059562, 0.5], [43.0794948, -89.3830901, 0.5], [43.074642, -89.3807356, 0.5], [43.0796914, -89.3849074, 0.5], [43.0705625, -89.4074724, 0.5], [43.0754234, -89.38099, 0.5], [43.0726823, -89.408954, 0.5]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 1,
+  "radius": 20,
+  "blur": 15,
+}
+            );
+        
+    
+            heat_map_52488b06b9ad5be6b8500ed54bbaeb08.addTo(map_c25ec7bd0146238374f90d7a057256fc);
+        
+</script>
+</html>

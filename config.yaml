@@ -1,0 +1,56 @@
+homes:
+  madison:
+    lat: 43.071780
+    lon: -89.393726
+    name: "Madison Downtown"
+  
+  nyc:
+    lat: 40.791230
+    lon: -73.948681
+    name: "East Harlem"
+
+areas:
+  madison:
+    north: 43.090
+    south: 43.054
+    east: -89.375
+    west: -89.412
+    name: "Madison 4km Region"
+  
+  nyc:
+    north: 40.809
+    south: 40.773
+    east: -73.930
+    west: -73.966
+    name: "East Harlem 4km Region"
+
+analysis:
+  time_thresholds: [10, 15, 20]
+  walking_speed: 5.0
+  transit_speed: 5.0
+
+hfs_weights:
+  store_type: 0.3
+  size_proxy: 0.2
+  hours: 0.15
+  organic: 0.15
+  snap_wic: 0.2
+
+store_scores:
+  supermarket: 10
+  grocery: 8
+  organic: 9
+  convenience: 4
+  other: 5
+
+paths:
+  data_dir: "data"
+  output_dir: "output"
+  madison_pois: "data/madison_food_pois.geojson"
+  nyc_pois: "data/nyc_food_pois.geojson"
+  madison_visits: "data/GroceryMadisonVisits/GroceryMadison.geojson"
+  nyc_gtfs: "data/MetroNYC"
+
+osm:
+  overpass_url: "http://overpass-api.de/api/interpreter"
+  timeout: 180 
